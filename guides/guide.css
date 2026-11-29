@@ -64,3 +64,12 @@ footer a{margin:0 7px;color:var(--mu);text-decoration:none;line-height:2.2}foote
 .lmsbox b{display:block;font-size:17px;color:var(--acct);margin-bottom:4px}.lmsbox p{margin:0 0 12px;font-size:15.5px;color:var(--mu);line-height:1.7}
 .lmsbtn{display:inline-block;text-decoration:none;font-weight:800;font-size:15px;padding:11px 20px;border-radius:12px;background:linear-gradient(180deg,#ffd35c,#f5b82e);color:#1a1200;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #b8841a}
 .lmsbtn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 0 #b8841a}
+
+/* ug-study */
+.ug-study{margin:28px 0 8px;padding:16px 18px;border:1px solid rgba(0,0,0,.12);border-radius:14px;background:#f6f8ff}
+.ug-study h2{margin:0 0 4px;font-size:1.05rem}
+.ug-study p{margin:0 0 10px;font-size:.9rem;opacity:.8}
+.ug-study ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ug-study li a{display:block;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,.1);text-decoration:none;font-weight:600}
+.ug-study li a small{display:block;font-weight:400;opacity:.7;margin-top:2px}
+.ug-study .more{margin-top:10px;font-size:.9rem}
