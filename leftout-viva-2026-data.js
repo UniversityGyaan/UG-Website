@@ -1,7 +1,7 @@
 /* Leftout Viva 2026 - is file ko edit karke page badal sakte hain.
    Date: YYYY-MM-DD. Page me ?edit=1 lagakar editor se bhi bana sakte hain. */
 window.LEFTOUT = {
- "updated": "2026-11-22",
+ "updated": "2026-12-01",
  "universities": [
   {
    "id": "ccsu",
@@ -11,6 +11,15 @@ window.LEFTOUT = {
     {
      "title": "NAS College Meerut – BA / MA",
      "rows": [
+      {
+       "cls": "BA & MA (Regular & Private)",
+       "subject": "History (वार्षिक / सेमेस्टर, NEP)",
+       "date": "2026-12-02",
+       "dateNote": "नया",
+       "time": "10:00 am",
+       "centre": "NAS College Meerut (इतिहास विभाग)",
+       "url": "https://universitygyaan.in/leftout-notices/nas-history-2-dec-2026.jpg"
+      },
       {
        "cls": "BA  1st & 3rd Semester",
        "subject": "Political Science",
@@ -275,12 +284,12 @@ window.LEFTOUT = {
       },
       {
        "cls": "BA & MA Regular & Private",
-       "subject": "History",
-       "date": "2026-11-25",
-       "dateNote": "",
-       "time": "10:00",
-       "centre": "RG PG College Meerut",
-       "url": "https://cdn.ccsuniversity.ac.in/public/pdf/2026/11/Exam%20Date%20RG%20college%20mrt_0001.pdf"
+       "subject": "History (RG PG College के विद्यार्थी)",
+       "date": "2026-12-02",
+       "dateNote": "संशोधित",
+       "time": "10:00 am",
+       "centre": "NAS College Meerut (RG College में नहीं)",
+       "url": "https://universitygyaan.in/leftout-notices/ccsu-sanshodhit-adesh-23-nov-2026.jpg"
       },
       {
        "cls": "B.Sc. BA & MA Regular & Private",
@@ -422,28 +431,28 @@ window.LEFTOUT = {
        "cls": "Left Out Exam 2026 (Practical / Viva)",
        "subject": "Philosophy",
        "date": "2026-11-30",
-       "dateNote": "",
+       "dateNote": "नई विज्ञप्ति",
        "time": "10:00 am",
        "centre": "MMH College Ghaziabad",
-       "url": "https://universitygyaan.in/leftout-notices/mmh-ghaziabad-30-nov-2026.jpg"
+       "url": "https://universitygyaan.in/leftout-notices/mmh-ghaziabad-30-nov-2026-v2.jpg"
       },
       {
        "cls": "Left Out Exam 2026 (Practical / Viva)",
-       "subject": "Physical Education",
+       "subject": "Physical Education (विषय कोड 785, 885, 985)",
        "date": "2026-11-30",
-       "dateNote": "",
+       "dateNote": "नई विज्ञप्ति",
        "time": "10:00 am",
        "centre": "MMH College Ghaziabad",
-       "url": "https://universitygyaan.in/leftout-notices/mmh-ghaziabad-30-nov-2026.jpg"
+       "url": "https://universitygyaan.in/leftout-notices/mmh-ghaziabad-30-nov-2026-v2.jpg"
       },
       {
        "cls": "Left Out Exam 2026 (Practical / Viva)",
        "subject": "Library Science",
        "date": "2026-11-30",
-       "dateNote": "",
+       "dateNote": "नई विज्ञप्ति",
        "time": "10:00 am",
        "centre": "MMH College Ghaziabad",
-       "url": "https://universitygyaan.in/leftout-notices/mmh-ghaziabad-30-nov-2026.jpg"
+       "url": "https://universitygyaan.in/leftout-notices/mmh-ghaziabad-30-nov-2026-v2.jpg"
       }
      ]
     }
