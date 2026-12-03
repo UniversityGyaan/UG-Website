@@ -207,6 +207,19 @@ footer{border-top:1px solid var(--bd);background:var(--hd);backdrop-filter:blur(
 @keyframes ugl-sh{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.ugl-tick .tr{animation:none;overflow-x:auto}.ugl-tick .lb i,.ugl-sk{animation:none}}
 
+
+/* Current Affairs banner (blinking) */
+.ca-b{display:flex;align-items:center;gap:14px;width:100%;max-width:1180px;margin:clamp(22px,4vh,34px) auto 0;padding:14px 16px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#be123c,#ea580c 55%,#f59e0b);border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 30px -14px rgba(234,88,12,.8);animation:capulse 1.9s ease-out infinite;position:relative;overflow:hidden}
+.ca-b:hover,.ca-b:focus-visible{transform:translateY(-2px)}
+.ca-b .ci{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45)}
+.ca-b .ct{flex:1;min-width:0}.ca-b b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:clamp(16px,4.2vw,19px);line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.ca-b small{display:block;margin-top:2px;font-size:13px;color:rgba(255,255,255,.95)}
+.ca-b .nw{background:#fff;color:#be123c;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:900;letter-spacing:.04em;animation:cablink 1s steps(2,start) infinite}
+.ca-b .ar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#be123c;font-weight:900;animation:caarr 1.2s ease-in-out infinite}
+.ca-b .lv{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;animation:cablink 1s steps(2,start) infinite}
+@keyframes cablink{50%{opacity:.15}}
+@keyframes capulse{0%{box-shadow:0 14px 30px -14px rgba(234,88,12,.8),0 0 0 0 rgba(245,158,11,.65)}70%,100%{box-shadow:0 14px 30px -14px rgba(234,88,12,.8),0 0 0 16px rgba(245,158,11,0)}}
+@keyframes caarr{50%{transform:translateX(5px)}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9281139746143386" crossorigin="anonymous"></script>
 </head>
@@ -229,6 +242,12 @@ footer{border-top:1px solid var(--bd);background:var(--hd);backdrop-filter:blur(
     <p class="by up" style="--d:.18s">(by Sanjeev Chauhan)</p>
     <p class="tag up" style="--d:.24s">Notice से Study Material तक — हर Student का अपना Gyaan Hub।</p>
   </section>
+
+  <a class="ca-b" id="cab" href="current-affairs.html" aria-label="Daily Current Affairs पढ़िए">
+    <span class="ci" aria-hidden="true">📰</span>
+    <span class="ct"><b><span class="lv" aria-hidden="true"></span>Daily Current Affairs <span class="nw" id="can">NEW</span></b><small id="cas">रोज़ का Current Affairs हिंदी + English में, तारीख़ के साथ। पढ़ने के लिए यहाँ दबाइए।</small></span>
+    <span class="ar" aria-hidden="true">→</span>
+  </a>
 
   <section class="cards" aria-label="University Gyaan sections">
     <div class="tile rv" style="--d:.05s">
@@ -305,7 +324,7 @@ footer{border-top:1px solid var(--bd);background:var(--hd);backdrop-filter:blur(
 </main>
 
 <footer>
-  <div class="fl"><a href="guides/">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a><a href="editorial-policy.html">Editorial Policy</a></div>
+  <div class="fl"><a href="guides/">Guides</a><a href="about.html">About</a><a href="current-affairs.html">Current Affairs</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a><a href="editorial-policy.html">Editorial Policy</a></div>
   <p class="copy">© <span id="yr">2026</span> University Gyaan (by Sanjeev Chauhan). All Rights Reserved.</p>
 <p class="copy" id="ugc" style="margin-top:6px"></p>
 <script>
@@ -395,7 +414,7 @@ function load(){
   });
 }
 function nm(D,p){return D.names[p.uni]||p.uni||""}
-function href(p){return safe(p.url)?p.url:ALL_PAGE}
+function href(p){return p.rel||(safe(p.url)?p.url:ALL_PAGE)}
 
 function ticker(D){
   var now=Date.now()/1000,items=[];
@@ -406,7 +425,7 @@ function ticker(D){
     else if(now-(p.ts||0)<86400)items.push({p:p,tag:"नया"});
   });
   if(!items.length)D.list.slice(0,6).forEach(function(p){items.push({p:p,tag:TYPE[p.type]||"Update"})});
-  items=items.slice(0,14);if(!items.length)return;
+  items=items.slice(0,14);items.unshift({p:{title:"📰 रोज़ का Current Affairs — तारीख़ के साथ पढ़िए",rel:"current-affairs.html"},tag:"Current Affairs",red:true});if(!items.length)return;
   var bar=el("div","ugl-tick");bar.setAttribute("role","region");bar.setAttribute("aria-label","Breaking news");
   var lb=el("div","lb");lb.appendChild(el("i"));lb.appendChild(el("span",null,"Breaking"));bar.appendChild(lb);
   var vp=el("div","vp"),tr=el("div","tr");
@@ -458,6 +477,15 @@ if(host){var sk=el("div","ugl");for(var i=0;i<3;i++)sk.appendChild(el("div","ugl
 load().then(function(D){try{ticker(D)}catch(e){}render(D)}).catch(function(){if(host)host.textContent=""});
 })();
 
+</script>
+<script>
+(function(){var DB="https://university-notice-bot-default-rtdb.asia-southeast1.firebasedatabase.app";
+fetch(DB+'/ca/posts.json?orderBy="ts"&limitToLast=60').then(function(r){return r.ok?r.json():null}).then(function(o){
+ if(!o)return;var t=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date()),n=0;
+ Object.keys(o).forEach(function(k){if(o[k]&&o[k].date===t)n++});
+ var s=document.getElementById("cas"),b=document.getElementById("can");
+ if(n&&s){s.textContent="आज के "+n+" नए Current Affairs आ चुके हैं — अभी पढ़िए।";if(b)b.textContent="आज के "+n+" अपडेट"}
+}).catch(function(){})})();
 </script>
 </body>
 </html>
