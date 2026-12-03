@@ -24,6 +24,11 @@ header .w{display:flex;align-items:center;gap:10px;height:56px}
 .day{flex:none;scroll-snap-align:start;padding:8px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--glass);color:var(--tx);font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-align:center;line-height:1.25}
 .day small{display:block;color:var(--mu);font-weight:600;font-size:11.5px}
 .day.on{background:linear-gradient(135deg,#f5b82e,#fb923c);color:#1a1300;border-color:transparent}.day.on small{color:#4a3500}
+.pick{display:grid;grid-template-columns:1.3fr 1fr auto;gap:10px;align-items:end;margin:6px 0 4px}
+.pk label{display:block;font-size:12.5px;font-weight:700;color:var(--mu);margin:0 0 4px}
+.pk input,.pk select{width:100%;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--glass);color:var(--tx);font:inherit;font-size:15px}
+.pk .day{min-height:44px;white-space:nowrap}
+@media(max-width:520px){.pick{grid-template-columns:1fr 1fr}.pick .pk:last-child{grid-column:1/-1}}
 .dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 6px}.dh h2{margin:0;font-size:clamp(18px,4.4vw,24px)}
 .dh .bd{background:var(--acc);color:#1a1300;border-radius:99px;padding:2px 11px;font-weight:800;font-size:12.5px}
 .post{background:var(--glass);border:1px solid var(--bd);border-left:5px solid var(--acc);border-radius:16px;padding:16px;margin:12px 0}
@@ -54,6 +59,7 @@ footer{border-top:1px solid var(--bd);padding:16px 14px calc(16px + 60px);text-a
 <main class="w">
  <section class="hero"><h1>📰 Daily Current Affairs</h1><p>रोज़ का Current Affairs हिंदी में — तारीख़ चुनिए और उस दिन के सारे अपडेट पढ़िए।</p></section>
  <div class="join"><div><b>📲 हर दिन का Current Affairs सबसे पहले पाएँ</b><span>हमारे Telegram Channel से जुड़िए। नया अपडेट आते ही यहाँ भी दिख जाता है।</span></div><a class="btn tg" id="tj2" href="#" target="_blank" rel="noopener">Telegram Channel Join करें</a></div>
+ <div class="pick"><div class="pk"><label for="dp">📅 तारीख़ चुनिए</label><input type="date" id="dp"></div><div class="pk"><label for="ms">🗓 महीना</label><select id="ms"></select></div><div class="pk"><label>&nbsp;</label><button type="button" class="day" id="dlat">⏩ सबसे नया</button></div></div>
  <div class="days" id="days" role="tablist" aria-label="तारीख़ चुनिए"></div>
  <div id="out"><div class="sk"></div><div class="sk"></div></div>
  <section class="note"><h2 style="font-size:17px;color:var(--tx)">यह पेज कैसे काम करता है?</h2>हमारे Telegram Channel पर रोज़ जो Current Affairs डाले जाते हैं, वही यहाँ तारीख़ के हिसाब से अपने-आप जुड़ जाते हैं, ताकि आप पुराने दिनों के अपडेट भी एक जगह पढ़ सकें। परीक्षा से पहले आधिकारिक स्रोत से भी जानकारी मिला लें। हमारी <a href="editorial-policy.html">संपादकीय नीति</a> देखें।</section>
@@ -123,27 +129,60 @@ try{var t=localStorage.getItem("ug_theme");if(t==="light"||t==="dark")document.d
 var MN=["जन","फ़र","मार्च","अप्रै","मई","जून","जुला","अग","सित","अक्टू","नव","दिस"],WD=["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"];
 function dmy(s){return s.split("-").reverse().join("-")}
 function parts(s){var a=s.split("-");return{y:+a[0],m:+a[1],d:+a[2],w:new Date(Date.UTC(+a[0],+a[1]-1,+a[2])).getUTCDay()}}
-var G={},dates=[],cur="";
+var G={},dates=[],cur="",MON={};
+/* post ke text me likhi tareekh (jaise "14 November 2026" / "14/11/2026" / "14 नवंबर 2026") */
+var EN=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],
+    HI=[["जनवरी"],["फरवरी","फ़रवरी"],["मार्च"],["अप्रैल","अप्रेल"],["मई"],["जून"],["जुलाई"],["अगस्त"],["सितंबर","सितम्बर"],["अक्टूबर","अक्तूबर"],["नवंबर","नवम्बर"],["दिसंबर","दिसम्बर"]];
+function pad(n){return(n<10?"0":"")+n}
+function mk(y,m,d){if(y<2000||y>2100||m<1||m>12||d<1||d>31)return"";return y+"-"+pad(m)+"-"+pad(d)}
+function docDate(t){
+  t=String(t||"").slice(0,300);var m,i,j;
+  if(m=/(\d{1,2})[\s\-\/.,]*(?:th|st|nd|rd)?[\s\-\/.,]*([A-Za-z]{3,9})[\s\-\/.,]*(\d{4})/.exec(t)){i=EN.indexOf(m[2].slice(0,3).toLowerCase());if(i>=0)return mk(+m[3],i+1,+m[1])}
+  if(m=/(\d{1,2})\s*([^\s\d,./\-]{3,10})\s*,?\s*(\d{4})/.exec(t)){for(i=0;i<12;i++)for(j=0;j<HI[i].length;j++)if(m[2].indexOf(HI[i][j])===0)return mk(+m[3],i+1,+m[1])}
+  if(m=/\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})\b/.exec(t))return mk(+m[3],+m[2],+m[1]);
+  if(m=/\b(\d{4})-(\d{2})-(\d{2})\b/.exec(t))return mk(+m[1],+m[2],+m[3]);
+  return"";
+}
+function dmy(s){return s.split("-").reverse().join("-")}
+function parts(s){var a=s.split("-");return{y:+a[0],m:+a[1],d:+a[2],w:new Date(Date.UTC(+a[0],+a[1]-1,+a[2])).getUTCDay()}}
+var FM=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 function render(){
-  var p=parts(cur),items=(G[cur]||[]).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0)});
+  var p=parts(cur),items=(G[cur]||[]).slice().sort(function(a,b){return (a._k||0)-(b._k||0)||(a.ts||0)-(b.ts||0)});
   var h='<div class="dh"><h2>Current Affairs Dated '+dmy(cur)+'</h2><span class="bd">'+WD[p.w]+'वार</span><span class="bd" style="background:var(--glass);color:var(--tx);border:1px solid var(--bd)">'+items.length+' अपडेट</span></div>';
   items.forEach(function(x){
     var tm=x.ts?new Date(x.ts*1000).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"}):"";
-    h+='<article class="post"><div class="tm"><span>🕘 '+tm+'</span>'+(x.link?'<a href="'+x.link.replace(/"/g,"")+'" target="_blank" rel="noopener">Telegram पर खोलें ↗</a>':"")+'</div><div class="ug-fmt">'+UGFormat.html(x.text||"")+(x.doc?'<p><a class="ug-a ug-pdf" href="'+(x.link||TG_URL).replace(/"/g,"")+'" target="_blank" rel="noopener"><span aria-hidden="true">📄</span> '+UGFormat.inline(x.doc).replace(/<[^>]+>/g,"")+' (Telegram पर खोलें)</a></p>':"")+'</div></article>';
+    h+='<article class="post"><div class="tm">'+(x.link?'<a href="'+x.link.replace(/"/g,"")+'" target="_blank" rel="noopener">Telegram पर खोलें ↗</a>':"")+'</div><div class="ug-fmt">'+UGFormat.html(x.text||"")+(x.doc?'<p><a class="ug-a ug-pdf" href="'+(x.link||TG_URL).replace(/"/g,"")+'" target="_blank" rel="noopener"><span aria-hidden="true">📄</span> '+esc(x.doc)+' (Telegram पर खोलें)</a></p>':"")+'</div></article>';
   });
-  if(!items.length)h+='<div class="empty">इस तारीख़ का कोई अपडेट नहीं।</div>';
-  $("out").innerHTML=h;
+  if(!items.length)h+='<div class="empty">इस तारीख़ का Current Affairs अभी उपलब्ध नहीं है।<br><br><button type="button" class="day on" id="gl">सबसे नया देखिए</button></div>';
+  $("out").innerHTML=h;var gl=$("gl");if(gl)gl.onclick=function(){pick(dates[0])};
+  $("dp").value=cur;
+  var ym=cur.slice(0,7);if($("ms").value!==ym){$("ms").value=ym;chips()}
   [].forEach.call($("days").children,function(b){var on=b.dataset.d===cur;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
   document.title="Current Affairs "+dmy(cur)+" – University Gyaan";
 }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function chips(){
+  var ym=$("ms").value;
+  $("days").innerHTML=dates.filter(function(d){return d.slice(0,7)===ym}).map(function(d){var p=parts(d);return'<button class="day" role="tab" data-d="'+d+'">'+p.d+" "+MN[p.m-1]+"<small>"+WD[p.w]+"</small></button>"}).join("");
+  [].forEach.call($("days").children,function(b){b.classList.toggle("on",b.dataset.d===cur)});
+}
 function pick(d){cur=d;try{history.replaceState(null,"","?d="+d)}catch(e){}render()}
-fetch(DB+'/ca/posts.json?orderBy="ts"&limitToLast=400').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
-  Object.keys(o||{}).forEach(function(k){var x=o[k];if(x&&x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&(x.text||x.doc)){(G[x.date]=G[x.date]||[]).push(x)}});
+fetch(DB+'/ca/posts.json?orderBy="ts"&limitToLast=1500').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
+  Object.keys(o||{}).forEach(function(k){var x=o[k];if(!x||!(x.text||x.doc))return;
+    var d=docDate(x.text)||(/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")?x.date:"");if(!d)return;
+    x._k=+String(k).replace(/\D/g,"")||0;(G[d]=G[d]||[]).push(x)});
   dates=Object.keys(G).sort().reverse();
   if(!dates.length){$("out").innerHTML='<div class="empty">अभी कोई Current Affairs नहीं है। जल्द ही शुरू होगा।</div>';return}
-  $("days").innerHTML=dates.slice(0,45).map(function(d){var p=parts(d);return'<button class="day" role="tab" data-d="'+d+'">'+p.d+" "+MN[p.m-1]+"<small>"+WD[p.w]+"</small></button>"}).join("");
+  var ms=[];dates.forEach(function(d){var y=d.slice(0,7);if(ms.indexOf(y)<0)ms.push(y)});
+  $("ms").innerHTML=ms.map(function(y){var a=y.split("-");return'<option value="'+y+'">'+FM[+a[1]-1]+" "+a[0]+"</option>"}).join("");
+  $("dp").min=dates[dates.length-1];$("dp").max=dates[0];
   $("days").onclick=function(e){var b=e.target.closest(".day");if(b)pick(b.dataset.d)};
-  var q=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search);pick(q&&G[q[1]]?q[1]:dates[0]);
-}).catch(function(e){try{console.error(e)}catch(_){}$("out").innerHTML='<div class="empty">अपडेट load नहीं हो पाए। थोड़ी देर बाद फिर कोशिश कीजिए।</div>'});
+  $("ms").onchange=function(){chips();var f=dates.filter(function(d){return d.slice(0,7)===$("ms").value})[0];if(f)pick(f)};
+  $("dp").onchange=function(){if($("dp").value)pick($("dp").value)};
+  $("dlat").onclick=function(){pick(dates[0])};
+  var q=/[?&]d=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+  var st=q&&/^\d{4}-\d{2}-\d{2}$/.test(q[1])?q[1]:dates[0];
+  $("ms").value=st.slice(0,7)||ms[0];if($("ms").value!==st.slice(0,7))$("ms").value=dates[0].slice(0,7);chips();pick(G[st]?st:(q?st:dates[0]));
+}).catch(function(){$("out").innerHTML='<div class="empty">अपडेट load नहीं हो पाए। थोड़ी देर बाद फिर कोशिश कीजिए।</div>'});
 })();
 </script></body></html>
