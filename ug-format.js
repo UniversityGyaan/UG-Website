@@ -30,9 +30,18 @@ function inline(raw){
 }
 var BUL=/^\s*(?:[-–—•●▪▫◾◽➤➢▶►→✔✅☑️✓*]|✅)\s+(.*)$/, NUM=/^\s*(\d{1,2})[.)]\s+(.*)$/;
 function isHead(l){var t=l.trim();if(t.length>80||t.length<3)return false;return /[:：]$/.test(t)||/^#{1,3}\s+/.test(t)||(/^[A-Z0-9 &/().,'-]+$/.test(t)&&/[A-Z]{3}/.test(t)&&t.length<60)||/^(?:[📌📢📝🔔⚠️🗓📅🎯📚🔴🟢⭐❗‼️]+)\s*\S/.test(t)&&t.length<70&&!/[.।]$/.test(t)}
+/* text me newline kho gaye hon (bot ne ek line me bhej diya) to emoji-bullets / bindu par line todta hai */
+function smartBreak(t){
+  var nl=(t.match(/\n/g)||[]).length;
+  if(t.length<160||nl>=Math.ceil(t.length/260))return t;
+  t=t.replace(/\s*([\u{1F539}\u{1F538}\u{1F537}\u{1F536}\u{27A4}\u{27A2}\u{25BA}\u{1F4CC}\u{1F4F2}\u{1F4F1}\u{1F517}\u{1F3AF}\u{1F4C5}\u{1F4DD}])\s*/gu,"\n$1 ")
+   .replace(/\s+([•·●]\s)/g,"\n$1").replace(/\s(?=\d{1,2}[.)]\s+\S)/g,"\n");
+  t=t.replace(/^((?:[\u{1F6A8}\u{1F4E2}\u{1F514}\u{26A0}\u{2757}]️?\s*)?[^\n]{3,70}?(?:RESULT(?:S)?(?:\s+OUT)?|OUT|NOTICE|UPDATE|ALERT|जारी)!?\s*(?:[\u{1F6A8}\u{1F4E2}\u{1F514}\u{26A0}\u{2757}]️?\s*)*)\s+(?=[^\n])/iu,"$1\n\n");
+  return t.replace(/\n{3,}/g,"\n\n");
+}
 function html(text){
   text=String(text==null?"":text).replace(/\r\n?/g,"\n").replace(/ /g," ").trim();
-  if(!text)return "";
+  if(!text)return "";text=smartBreak(text);
   var out=[],para=[],list=null;
   function flushP(){if(para.length){out.push("<p>"+para.map(inline).join("<br>")+"</p>");para=[]}}
   function flushL(){if(list){out.push("<"+list.t+">"+list.i.map(function(x){return "<li>"+inline(x)+"</li>"}).join("")+"</"+list.t+">");list=null}}
