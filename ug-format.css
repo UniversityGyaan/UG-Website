@@ -1,0 +1,13 @@
+/* University Gyaan - formatted text + clickable links. Works with dark & light themes (uses --acc/--tx/--mu/--bd/--glass if present). */
+.ug-fmt{line-height:1.85;font-size:16px;color:var(--tx,inherit);overflow-wrap:anywhere;word-break:break-word}
+.ug-fmt p{margin:0 0 14px}
+.ug-fmt h4{margin:20px 0 8px;font-size:17px;padding-left:10px;border-left:4px solid var(--acc,#f5b82e);line-height:1.4}
+.ug-fmt ul,.ug-fmt ol{margin:0 0 14px;padding-left:22px}.ug-fmt li{margin:0 0 7px;padding-left:2px}
+.ug-fmt ul{list-style:none;padding-left:4px}.ug-fmt ul li{position:relative;padding-left:22px}.ug-fmt ul li:before{content:"";position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--acc,#f5b82e)}
+.ug-fmt ol li::marker{color:var(--acc,#f5b82e);font-weight:800}
+.ug-fmt b{font-weight:800}
+.ug-fmt .ug-dt{font-weight:700;background:rgba(245,184,46,.18);border-radius:6px;padding:0 5px;white-space:nowrap}
+.ug-a{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2px 10px;margin:2px 1px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.93em;line-height:1.6;color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 2px 8px -3px rgba(37,99,235,.7);transition:transform .15s,filter .15s;overflow-wrap:anywhere}
+.ug-a:hover{filter:brightness(1.12);transform:translateY(-1px)}.ug-a:focus-visible{outline:3px solid var(--acc,#f5b82e);outline-offset:2px}
+.ug-a.ug-pdf{background:linear-gradient(135deg,#dc2626,#f97316)}.ug-a.ug-yt{background:linear-gradient(135deg,#b91c1c,#ef4444)}.ug-a.ug-tg{background:linear-gradient(135deg,#0284c7,#06b6d4)}
+.ug-a.ug-mail,.ug-a.ug-tel{background:linear-gradient(135deg,#059669,#0d9488)}
