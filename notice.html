@@ -171,6 +171,7 @@ if(s&&s.visitors){e.textContent="Total Visitors: "+fmt(s.visitors)+(s.views?"  |
 </script>
 </footer>
 
+<script src="ug-classify.js"></script>
 <script src="ug-format.js"></script>
 <script>
 (function(){
@@ -205,7 +206,7 @@ var id=(new URLSearchParams(location.search).get("id")||"").trim();
 if(!/^[-_A-Za-z0-9]{4,120}$/.test(id)){notFound();return}
 
 Promise.all([
-  fetch(CFG.db+"/web/posts/"+encodeURIComponent(id)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}),
+  fetch(CFG.db+"/web/posts/"+encodeURIComponent(id)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){return x?UGClassify.fix(x):x}),
   fetch(CFG.db+"/web/names.json").then(function(r){return r.ok?r.json():{}}).catch(function(){return{}})
 ]).then(function(res){
   var p=res[0],NM=res[1]||{};
@@ -302,7 +303,7 @@ function render(p,raw,mp){
 function related(p,raw,mp){
   fetch(CFG.db+"/web/posts.json").then(function(r){return r.ok?r.json():{}}).then(function(o){
     o=o||{};
-    var rows=Object.keys(o).map(function(k){var v=o[k];v.id=k;return v}).filter(function(v){return v&&!v.hide&&v.id!==id&&v.title&&v.uni===raw})
+    var rows=Object.keys(o).map(function(k){var v=o[k];v.id=k;UGClassify.fix(v);return v}).filter(function(v){return v&&!v.hide&&v.id!==id&&v.title&&v.uni===raw})
       .sort(function(a,b){return (b.ts||0)-(a.ts||0)}).slice(0,6);
     if(!rows.length)return;
     var m=mp[raw];

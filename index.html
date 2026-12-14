@@ -385,6 +385,7 @@ if(s&&s.visitors){e.textContent="Total Visitors: "+fmt(s.visitors)+(s.views?"  |
   }
 })();
 </script>
+<script src="ug-classify.js"></script>
 <script>
 /* University Gyaan - live home sections. Read-only: reads web/posts from Firebase and shows
    1) breaking-news ticker, 2) important (pinned) updates, 3) last-date reminders, 4) latest updates.
@@ -408,7 +409,7 @@ function load(){
     go(DB+"/web/names.json").catch(function(){return {}})
   ]).then(function(a){
     var names={};Object.keys(a[1]||{}).forEach(function(k){var m=a[1][k];if(m&&m.f)names[m.f]=m.t||m.f});
-    var list=Object.keys(a[0]||{}).map(function(k){var p=a[0][k];p.id=k;return p}).filter(function(p){return p&&p.title&&!p.hide});
+    var list=Object.keys(a[0]||{}).map(function(k){var p=a[0][k];p.id=k;return window.UGClassify?UGClassify.fix(p):p}).filter(function(p){return p&&p.title&&!p.hide});
     list.sort(function(x,y){return (y.ts||0)-(x.ts||0)});
     return {list:list,names:names};
   });

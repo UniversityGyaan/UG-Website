@@ -175,6 +175,8 @@ button[disabled]{opacity:.5;pointer-events:none}
 
 <!-- ============ TOOLS ============ -->
 <div class="pg" id="pt">
+ <div class="card"><h2>🏷 Category जाँचिए और सही कीजिए</h2><p class="sub">Bot से आए पुराने अपडेट की category title देखकर जाँची जाती है (जैसे “Examination Schedule” → Datesheet)। आपके खुद डाले अपडेट नहीं बदलते।</p>
+  <div class="row"><button class="o s" id="cfx">🔍 जाँचिए</button><button class="gn s" id="cfa" hidden>✅ सब सही करें</button></div><div id="cfl"></div></div>
  <div class="card"><h2>🧹 पुराने अपडेट साफ़ कीजिए</h2><p class="sub">📌 ज़रूरी वाले अपडेट कभी नहीं हटते।</p>
   <div class="row"><input id="days" type="number" min="7" value="90" style="width:90px" aria-label="दिन"><span>दिन से पुराने अपडेट</span><button class="d s" id="old">हटाएँ</button></div>
   <div class="row"><button class="d s" id="hdel">🙈 सारे छुपे हुए अपडेट हटाएँ</button></div></div>
@@ -190,6 +192,7 @@ button[disabled]{opacity:.5;pointer-events:none}
 </div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="ug-classify.js"></script>
 <script>
 const CFG={db:"https://university-notice-bot-default-rtdb.asia-southeast1.firebasedatabase.app",apiKey:"AIzaSyARLl7amPQOjtNJkJb28OjJv_XsH7nvW4U"};
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -277,7 +280,7 @@ function fill(p,copy){if(!p)return;editId=copy?"":p.id;$("title").value=p.title|
  $("date").value=copy?today():(p.date||"");$("dl").value=copy?"":(p.deadline||"");$("desc").value=p.desc||"";$("pn").checked=!!p.pin&&!copy;$("hd").checked=!!p.hide&&!copy;$("bump").checked=false;
  $("ft").textContent=copy?"⧉ Copy से नया अपडेट":"✏️ अपडेट Edit कीजिए";$("add").textContent=copy?"✅ Publish करें":"💾 बदलाव सेव करें";$("edbar").classList.toggle("on",!copy);$("bw").hidden=copy;urlHint();preview();go("pa");scrollTo({top:0,behavior:"smooth"});
  if(copy)toast("Copy तैयार है — Title/Link बदलकर Publish कीजिए")}
-function reset(keepMsg){editId="";["title","url","fn","desc","dl"].forEach(i=>$(i).value="");$("xf").innerHTML="";$("pn").checked=false;$("hd").checked=false;$("bump").checked=false;$("ft").textContent="➕ नया अपडेट जोड़िए";$("add").textContent="✅ Publish करें";$("edbar").classList.remove("on");$("bw").hidden=true;$("date").value=today();$("cat").value="university";$("type").value="notice";if(!keepMsg)$("msg2").textContent="";urlHint();preview();clearDraft()}
+function reset(keepMsg){typeTouched=false;editId="";["title","url","fn","desc","dl"].forEach(i=>$(i).value="");$("xf").innerHTML="";$("pn").checked=false;$("hd").checked=false;$("bump").checked=false;$("ft").textContent="➕ नया अपडेट जोड़िए";$("add").textContent="✅ Publish करें";$("edbar").classList.remove("on");$("bw").hidden=true;$("date").value=today();$("cat").value="university";$("type").value="notice";if(!keepMsg)$("msg2").textContent="";urlHint();preview();clearDraft()}
 $("cx").onclick=()=>{reset();toast("Edit रद्द किया")};$("clr").onclick=()=>{if(confirm("फ़ॉर्म साफ़ करें?"))reset()};
 $("add").onclick=async()=>{const xs=xGet(),p={fn:$("fn").value.trim().slice(0,40)||null,files:xs.length?xs.map((x,i)=>({n:x.n||("File "+(i+2)),u:x.u})):null,title:$("title").value.trim(),url:$("url").value.trim(),uni:$("uni").value.trim(),cat:$("cat").value,type:$("type").value,date:$("date").value,deadline:$("dl").value||null,desc:$("desc").value.trim()||null};
  const bad=(m,id)=>{$("msg2").style.color="var(--red)";$("msg2").textContent=m;toast(m,1);id&&$(id).focus()};
@@ -317,6 +320,17 @@ $("hdel").onclick=async()=>{const ids=P.filter(p=>p.hide).map(p=>p.id);if(!ids.l
  const o={};ids.forEach(i=>o[i]=null);try{await req("PATCH","web/posts",o);toast("🧹 हटा दिए");load()}catch(x){}};
 $("bk").onclick=()=>{const b=new Blob([JSON.stringify({exported:new Date().toISOString(),posts:Object.fromEntries(P.map(p=>{const{id,...r}=p;return[id,r]})),names:NM},null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ug-backup-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 
+
+/* ---------- category check ---------- */
+let CF=[];
+$("cfx").onclick=()=>{CF=P.filter(p=>p.src!=="admin"&&p.type!=="study"&&p.type!=="video").map(p=>({p,t:UGClassify.type(p.title)})).filter(x=>x.t&&x.t!==x.p.type);
+ $("cfa").hidden=!CF.length;
+ $("cfl").innerHTML=CF.length?`<p class="st" style="margin-top:10px"><b>${CF.length}</b> अपडेट की category गलत लग रही है:</p>`+CF.slice(0,60).map(x=>`<div class="nr"><div style="font-weight:700;overflow-wrap:anywhere">${esc(x.p.title)}</div><div class="m" style="margin-top:6px"><span class="bd gr">अभी: ${esc(TYPES[x.p.type]||x.p.type||"-")}</span> → <span class="bd grn">सही: ${esc(TYPES[x.t])}</span></div></div>`).join("")+(CF.length>60?`<p class="st">…और ${CF.length-60}</p>`:""):'<p class="st" style="margin-top:10px">✅ सभी अपडेट की category सही लग रही है।</p>'};
+$("cfa").onclick=async()=>{if(!CF.length||!confirm(CF.length+" अपडेट की category बदलें?"))return;const o={};CF.forEach(x=>o[x.p.id+"/type"]=x.t);
+ try{await req("PATCH","web/posts",o);toast("✅ "+CF.length+" अपडेट की category सही हो गई");CF=[];$("cfl").innerHTML="";$("cfa").hidden=true;load()}catch(e){if(e.message!=="auth")toast("Error – "+e.message,1)}};
+/* title देखकर Type अपने-आप चुने (जब तक आपने Type खुद न बदला हो) */
+let typeTouched=false;$("type").addEventListener("change",e=>{if(e.isTrusted)typeTouched=true});
+$("title").addEventListener("input",()=>{if(editId||typeTouched)return;const t=UGClassify.type($("title").value);if(t&&$("type").value!==t){$("type").value=t;preview()}});
 /* ---------- nav ---------- */
 function go(id){document.querySelectorAll(".pg").forEach(p=>p.classList.toggle("on",p.id===id));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===id));scrollTo({top:0})}
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.p)};

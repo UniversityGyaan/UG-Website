@@ -226,6 +226,7 @@ if(s&&s.visitors){e.textContent="Total Visitors: "+fmt(s.visitors)+(s.views?"  |
   <a class="btn alt" id="mw" target="_blank" rel="noopener">WhatsApp पर शेयर</a><button class="btn alt" id="mc">🔗 Link कॉपी</button></div>
 </div></div>
 
+<script src="ug-classify.js"></script>
 <script src="ug-format.js"></script>
 <script>
 const CFG={
@@ -261,7 +262,7 @@ function adBox(id,slot){const el=$(id);if(!el||!CFG.adClient||!slot)return;el.cl
 async function load(){
   try{const [r,n]=await Promise.all([fetch(CFG.db+"/web/posts.json"),fetch(CFG.db+"/web/names.json").catch(()=>null)]);if(!r.ok)throw 0;const o=await r.json()||{};let NM={};try{NM=n&&n.ok?(await n.json())||{}:{}}catch(e){}
   const mp={};Object.values(NM).forEach(m=>m&&m.f&&(mp[m.f]=m));
-  P=Object.entries(o).map(([k,v])=>({id:k,...v})).filter(p=>!p.hide).map(p=>{const m=mp[p.uni];if(m){if(m.t)p.uni=m.t;if(m.c)p.cat=m.c;if(/^#[0-9a-f]{6}$/i.test(m.k||""))p.col=m.k}return p})}catch(e){P=DEMO}
+  P=Object.entries(o).map(([k,v])=>({id:k,...v})).filter(p=>!p.hide).map(p=>UGClassify.fix(p)).map(p=>{const m=mp[p.uni];if(m){if(m.t)p.uni=m.t;if(m.c)p.cat=m.c;if(/^#[0-9a-f]{6}$/i.test(m.k||""))p.col=m.k}return p})}catch(e){P=DEMO}
   if(!P.length)P=DEMO;
   P.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.date||"").localeCompare(a.date||"")||(b.ts||0)-(a.ts||0));P.forEach((p,i)=>p._i=i);
 }
