@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /guide-admin.html
 Disallow: /notice.html
 Disallow: /tools/
 

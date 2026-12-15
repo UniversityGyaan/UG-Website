@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://api.github.com; frame-src 'self' about:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Guide Portal – University Gyaan</title>
+<style>
+:root{--bg:#0b1226;--card:#121b38;--card2:#18244a;--bd:#26356a;--tx:#e9eefc;--mu:#9fb0dc;--acc:#f5b82e;--ok:#34c38f;--bad:#ff6b6b;--warn:#f5b82e;--blue:#6c8cff}
+@media(prefers-color-scheme:light){:root{--bg:#f3f6fc;--card:#fff;--card2:#eef3fc;--bd:#d3dcf0;--tx:#10203f;--mu:#52618a;--acc:#9a5b00;--ok:#13805a;--bad:#c62828;--warn:#9a5b00;--blue:#2f5bff}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--bd)}
+.top b{flex:1;font-size:17px}
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 0}
+.btn{border:1px solid var(--bd);background:var(--card2);padding:9px 14px;border-radius:11px;cursor:pointer;font-weight:600;min-height:42px}
+.btn.p{background:linear-gradient(180deg,#ffd35c,#f5b82e);color:#1a1200;border-color:#b8841a}
+.btn.g{background:var(--ok);color:#00170f;border-color:var(--ok)}
+.btn.d{color:var(--bad)}
+.btn.s{padding:5px 10px;min-height:34px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 0 12px}
+label.f{display:block;font-size:13.5px;color:var(--mu);margin:10px 0 4px;font-weight:600}
+input[type=text],input[type=url],input[type=date],input[type=password],input[type=search],select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical;min-height:90px;line-height:1.6}
+.hint{font-size:12.5px;color:var(--mu);margin:4px 0 0}
+.cnt{float:right;font-weight:400}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0))}
+.bn button{flex:1;background:none;border:0;padding:6px 2px;border-radius:10px;font-size:12.5px;color:var(--mu);cursor:pointer;line-height:1.3}
+.bn button span{display:block;font-size:20px}
+.bn button.on{color:var(--acc);background:var(--card2);font-weight:700}
+.bn button:disabled{opacity:.35}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}.row .grow{flex:1 1 160px}
+.gi{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.gi b{display:block;line-height:1.4;margin:2px 0}
+.gi small{color:var(--mu)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card2);margin-right:6px}
+.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}.pill.warn{color:var(--warn)}
+.blk{border-left:4px solid var(--blue)}
+.blk.box-tip{border-left-color:var(--acc)}.blk.box-warn{border-left-color:#e07b39}.blk.box-exp{border-left-color:#3a7bd5}.blk.box-src{border-left-color:var(--ok)}
+.blk.img{border-left-color:#b266ff}
+.bh{display:flex;align-items:center;gap:6px;margin:0 0 6px}.bh b{flex:1;font-size:14px}
+.add{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;margin:0 0 8px;background:var(--card)}
+.chk i{font-style:normal;font-size:18px;line-height:1.3}
+.chk small{display:block;color:var(--mu)}
+.thumb{max-width:100%;max-height:260px;border-radius:10px;border:1px solid var(--bd);display:block;margin:8px 0}
+.prog{font-size:14px;line-height:1.8;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+iframe.pv{width:100%;height:70vh;border:1px solid var(--bd);border-radius:12px;background:#fff}
+dialog{border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);padding:16px;max-width:min(560px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#shotCv{width:100%;height:auto;touch-action:none;border:1px solid var(--bd);border-radius:8px;cursor:crosshair;background:#000}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--bd);padding:10px 16px;border-radius:12px;z-index:50;max-width:90vw}
+</style>
+</head>
+<body>
+<div class="top"><b>📝 Guide Portal</b><span id="who" class="hint"></span><button class="btn s" id="bSet" type="button">⚙ Setting</button></div>
+<div class="wrap">
+
+<section id="vList">
+  <div class="card">
+    <div class="row"><input class="grow" type="search" id="q" placeholder="Guide खोजिए…"><button class="btn p" id="bNew" type="button">＋ नई Guide</button><button class="btn" id="bRef" type="button">↻</button></div>
+    <p class="hint" id="listMsg">पहले ⚙ Setting में GitHub token डालिए।</p>
+  </div>
+  <div id="gl"></div>
+</section>
+
+<section id="vWrite" class="hidden"></section>
+<section id="vCheck" class="hidden"></section>
+<section id="vPrev" class="hidden"></section>
+<section id="vPub" class="hidden"></section>
+</div>
+
+<nav class="bn">
+  <button data-v="list" class="on" type="button"><span>📚</span>सूची</button>
+  <button data-v="write" type="button" disabled><span>✍️</span>लिखें</button>
+  <button data-v="check" type="button" disabled><span>✅</span>जाँच</button>
+  <button data-v="prev" type="button" disabled><span>👁</span>Preview</button>
+  <button data-v="pub" type="button" disabled><span>🚀</span>Publish</button>
+</nav>
+
+<dialog id="dSet">
+  <h3 style="margin-top:0">⚙ Setting</h3>
+  <label class="f">GitHub Owner</label><input type="text" id="cOwner">
+  <label class="f">Repository</label><input type="text" id="cRepo">
+  <label class="f">Branch</label><input type="text" id="cBranch">
+  <label class="f">GitHub Token (सिर्फ़ इसी फ़ोन/कंप्यूटर में रहेगा)</label><input type="password" id="cTok" autocomplete="off">
+  <p class="hint">Token सिर्फ़ आपके browser में save होता है, कहीं और नहीं जाता। इसे किसी को भेजिए मत। Fine-grained token बनाइए: सिर्फ़ <b>UG-Website</b> repo, Permission: <b>Contents → Read and write</b>।</p>
+  <label class="chk" style="margin-top:10px"><input type="checkbox" id="cStrict"><span><b>सख़्त जाँच (Strict mode)</b><small>चालू रहने पर जाँच पास हुए बिना Publish नहीं होगा। इसे चालू ही रखिए।</small></span></label>
+  <div class="row" style="margin-top:12px"><button class="btn p" id="cSave" type="button">Save और जाँचिए</button><button class="btn d" id="cClear" type="button">Token हटाइए</button><button class="btn" id="cClose" type="button">बंद</button></div>
+  <p class="hint" id="cMsg"></p>
+</dialog>
+
+<dialog id="dShot">
+  <h3 style="margin-top:0">🛡 निजी जानकारी छुपाइए</h3>
+  <p class="hint">Aadhaar नंबर, मोबाइल, OTP, password, QR, ईमेल, नाम, roll number — जो भी निजी हो, उसके ऊपर उँगली या माउस से खींचकर काला डिब्बा बनाइए।</p>
+  <canvas id="shotCv"></canvas>
+  <div class="row" style="margin-top:10px"><button class="btn" id="shUndo" type="button">↩ पीछे</button><button class="btn p" id="shOk" type="button">✔ हो गया</button><button class="btn" id="shNo" type="button">रद्द</button></div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var TEMPLATE="\u003c!DOCTYPE html>\n\u003chtml lang=\"hi\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\n\u003c!-- Google tag (Google Analytics) -->\n\u003cscript async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-NLGNMNWQ\">\u003c/script>\n\u003cscript>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\"js\",new Date());\u003c/script>\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n\u003ctitle>CCSU Result कैसे चेक करें – Marksheet और Scorecard देखने का तरीका – University Gyaan\u003c/title>\n\u003cmeta name=\"description\" content=\"CCS University का रिज़ल्ट ccsuniversity.ac.in पर कैसे देखें और डाउनलोड करें, कौन-सी जानकारी चाहिए होती है और रिज़ल्ट में गलती हो तो क्या करें।\">\n\u003cmeta name=\"theme-color\" content=\"#070C1E\">\n\u003cmeta name=\"referrer\" content=\"strict-origin-when-cross-origin\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://www.youtube-nocookie.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'\">\n\u003clink rel=\"canonical\" href=\"https://universitygyaan.in/guides/ccsu-result-kaise-check-kare.html\">\n\u003clink rel=\"icon\" href=\"../logo.png\" type=\"image/png\">\n\u003clink rel=\"apple-touch-icon\" href=\"../logo.png\">\n\u003cmeta property=\"og:title\" content=\"CCSU Result कैसे चेक करें – Marksheet और Scorecard देखने का तरीका – University Gyaan\">\n\u003cmeta property=\"og:description\" content=\"CCS University का रिज़ल्ट ccsuniversity.ac.in पर कैसे देखें और डाउनलोड करें, कौन-सी जानकारी चाहिए होती है और रिज़ल्ट में गलती हो तो क्या करें।\">\n\u003cmeta property=\"og:url\" content=\"https://universitygyaan.in/guides/ccsu-result-kaise-check-kare.html\">\n\u003cmeta property=\"og:type\" content=\"article\">\n\u003cmeta property=\"og:image\" content=\"https://universitygyaan.in/logo.png\">\n\u003cscript type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"CCSU Result कैसे चेक करें – Marksheet और Scorecard देखने का तरीका\", \"description\": \"CCS University का रिज़ल्ट ccsuniversity.ac.in पर कैसे देखें और डाउनलोड करें, कौन-सी जानकारी चाहिए होती है और रिज़ल्ट में गलती हो तो क्या करें।\", \"datePublished\": \"2026-11-06\", \"dateModified\": \"2026-11-06\", \"inLanguage\": \"hi\", \"author\": {\"@type\": \"Person\", \"name\": \"Sanjeev Chauhan\"}, \"publisher\": {\"@type\": \"Organization\", \"name\": \"University Gyaan\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://universitygyaan.in/logo.png\"}}, \"mainEntityOfPage\": \"https://universitygyaan.in/guides/ccsu-result-kaise-check-kare.html\"}\u003c/script>\n\u003cscript type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"ऑनलाइन रिज़ल्ट और original marksheet में क्या फर्क है?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ऑनलाइन रिज़ल्ट जानकारी के लिए होता है, original marksheet विश्वविद्यालय/कॉलेज जारी करता है।\"}}, {\"@type\": \"Question\", \"name\": \"रोल नंबर डालने पर कुछ नहीं आ रहा।\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"नंबर सही क्रम में लिखें और कॉलेज से confirm करें।\"}}]}\u003c/script>\n\u003cscript>\n(function(){\n  try{if(window.top!==window.self){document.documentElement.style.display=\"none\";window.top.location=window.self.location}}catch(e){document.documentElement.style.display=\"none\"}\n  var d=document.documentElement,t;try{t=localStorage.getItem(\"ug_theme\")}catch(e){}\n  if(t!==\"dark\"&&t!==\"light\")t=matchMedia(\"(prefers-color-scheme: dark)\").matches?\"dark\":\"light\";\n  d.dataset.theme=t;\n})();\n\u003c/script>\n\u003clink rel=\"stylesheet\" href=\"guide.css\">\n\u003cscript async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9281139746143386\" crossorigin=\"anonymous\">\u003c/script>\n\u003c/head>\n\u003cbody>\n\u003cheader>\u003cdiv class=\"nav\">\n  \u003ca class=\"brand\" href=\"../\" aria-label=\"University Gyaan Home\">\u003cimg alt=\"\" src=\"../logo.png\" width=\"38\" height=\"38\">\u003cspan>\u003cb>University Gyaan\u003c/b>\u003csmall>by Sanjeev Chauhan\u003c/small>\u003c/span>\u003c/a>\n  \u003cdiv class=\"r\">\u003ca class=\"lnk\" href=\"./\">Guides\u003c/a>\u003ca class=\"lnk u\" href=\"../notices.html\">Updates\u003c/a>\n  \u003cbutton class=\"ib\" id=\"tg\" type=\"button\" aria-label=\"Dark / Light mode बदलें\">\u003csvg class=\"sun\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003ccircle cx=\"12\" cy=\"12\" r=\"4\"/>\u003cpath d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>\u003c/svg>\u003csvg class=\"moon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>\u003c/svg>\u003c/button>\u003c/div>\n\u003c/div>\u003c/header>\n\u003cmain>\u003carticle>\u003c/article>\u003c/main>\n\u003cfooter>\n  \u003cdiv>\u003ca href=\"../\">Home\u003c/a>\u003ca href=\"../notices.html\">Updates\u003c/a>\u003ca href=\"./\">Guides\u003c/a>\u003ca href=\"../about.html\">About\u003c/a>\u003ca href=\"../contact.html\">Contact\u003c/a>\u003ca href=\"../privacy.html\">Privacy Policy\u003c/a>\u003ca href=\"../terms.html\">Terms\u003c/a>\u003ca href=\"../disclaimer.html\">Disclaimer\u003c/a>\u003ca href=\"../editorial-policy.html\">Editorial Policy\u003c/a>\u003c/div>\n  \u003cp style=\"margin:6px 0 0\">© \u003cspan id=\"yr\">2026\u003c/span> University Gyaan (by Sanjeev Chauhan). All Rights Reserved.\u003c/p>\n\u003cp class=\"copy\" id=\"ugc\" style=\"margin-top:6px\">\u003c/p>\n\u003cscript>\n(function(){var D=\"https://university-notice-bot-default-rtdb.asia-southeast1.firebasedatabase.app/stats/\",e=document.getElementById(\"ugc\");if(!e)return;\nfunction inc(k){return fetch(D+k+\".json\",{method:\"PUT\",headers:{\"Content-Type\":\"application/json\"},body:'{\".sv\":{\"increment\":1}}'}).catch(function(){})}\nfunction fmt(n){try{return Number(n).toLocaleString(\"en-IN\")}catch(x){return n}}\nvar jobs=[];\ntry{if(!localStorage.getItem(\"ug_v\")){localStorage.setItem(\"ug_v\",\"1\");jobs.push(inc(\"visitors\"))}}catch(x){}\ntry{if(!sessionStorage.getItem(\"ug_s\")){sessionStorage.setItem(\"ug_s\",\"1\");jobs.push(inc(\"views\"))}}catch(x){}\nPromise.all(jobs).then(function(){return fetch(D+\".json\")}).then(function(r){return r.json()}).then(function(s){\nif(s&&s.visitors){e.textContent=\"Total Visitors: \"+fmt(s.visitors)+(s.views?\"  |  Total Visits: \"+fmt(s.views):\"\")}}).catch(function(){});\n})();\n\u003c/script>\n\u003c/footer>\n\u003cscript src=\"guide.js\">\u003c/script>\n\u003c/body>\n\u003c/html>\n";
+var PORTAL_CSS="/* ug-portal */\n.shot{margin:18px 0}\n.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--bd);background:var(--card)}\n.shot figcaption{font-size:13.5px;color:var(--mu);margin-top:7px;text-align:center;line-height:1.5}\n.box.exp{border-color:#3a7bd5}\n.box.src{border-color:#2e9e6b}\n";
+var MARK="/* ug-portal */";
+var MONTHS=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function h(tag,attrs){
+  var e=document.createElement(tag),a=attrs||{},val;
+  for(var k in a){ if(k==="value"){val=a[k];continue} if(k==="class")e.className=a[k]; else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),a[k]); else if(a[k]===true)e.setAttribute(k,""); else if(a[k]!==false&&a[k]!=null)e.setAttribute(k,a[k]); }
+  for(var i=2;i<arguments.length;i++){ (function add(x){ if(Array.isArray(x))return x.forEach(add); if(x==null||x===false)return; e.appendChild(x.nodeType?x:document.createTextNode(String(x))); })(arguments[i]); }
+  if(val!==undefined)e.value=val;
+  return e;
+}
+function toast(t){var d=h("div",{class:"toast"},t);document.body.appendChild(d);setTimeout(function(){d.remove()},3200)}
+function hiDate(iso){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||"");return m?(+m[3])+" "+MONTHS[+m[2]-1]+" "+m[1]:""}
+function today(){var d=new Date(Date.now()+19800000);return d.toISOString().slice(0,10)}
+function norm(s){return String(s||"").replace(/\s+/g,"")}
+function words(s){return (String(s||"").match(/[\p{L}\p{M}\p{N}]+/gu)||[])}
+function parseHtml(html){return new DOMParser().parseFromString(html,"text/html")}
+function textOf(html){return parseHtml("<body>"+html+"</body>").body.textContent}
+function countTag(html,t){return parseHtml("<body>"+html+"</body>").body.querySelectorAll(t).length}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+
+/* ---------- mini markup:  **bold**  [text](link) ---------- */
+function mk2html(s){
+  s=esc(String(s||"").trim());
+  s=s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(m,t,u){
+    u=u.replace(/&amp;/g,"&");
+    if(!/^(https?:\/\/|mailto:|tel:|#|\.{1,2}\/|[a-z0-9_\-\/]+\.html)/i.test(u))return m;
+    var ext=/^https?:/i.test(u);
+    return '<a href="'+esc(u)+'"'+(ext?' target="_blank" rel="noopener"':"")+">"+t+"</a>";
+  });
+  s=s.replace(/\*\*([^*]+?)\*\*/g,"<b>$1</b>");
+  return s.replace(/\n/g,"<br>");
+}
+function html2mk(n){
+  var out="";
+  for(var i=0;i<n.childNodes.length;i++){
+    var c=n.childNodes[i];
+    if(c.nodeType===3){out+=c.nodeValue.replace(/\s+/g," ")}
+    else if(c.nodeType===1){
+      var t=c.tagName,inner;
+      if(t==="B"||t==="STRONG"){inner=html2mk(c);if(inner===null)return null;out+="**"+inner+"**"}
+      else if(t==="A"){
+        inner=html2mk(c);if(inner===null)return null;
+        for(var j=0;j<c.attributes.length;j++){var an=c.attributes[j].name;if(an!=="href"&&an!=="target"&&an!=="rel")return null}
+        out+="["+inner+"]("+(c.getAttribute("href")||"")+")";
+      }
+      else if(t==="BR"){out+="\n"}
+      else return null;
+    }
+  }
+  return out;
+}
+function safeMk(el){
+  var mk=html2mk(el);if(mk===null)return null;
+  mk=mk.replace(/^\s+|\s+$/g,"");
+  var html=mk2html(mk),box=h("div");box.innerHTML=html;
+  if(norm(box.textContent)!==norm(el.textContent))return null;
+  var a1=$$("a",el).map(function(a){return a.getAttribute("href")}),a2=$$("a",box).map(function(a){return a.getAttribute("href")});
+  if(a1.join("|")!==a2.join("|"))return null;
+  return mk;
+}
+
+/* ---------- blocks ---------- */
+var BOXL={tip:"ध्यान दें:",warn:"सावधान:",exp:"मेरा अनुभव:",src:"Official स्रोत:"};
+function ytId(s){s=String(s||"").trim();var m=/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/.exec(s);if(m)return m[1];return /^[A-Za-z0-9_-]{11}$/.test(s)?s:""}
+function isEmpty(b){
+  switch(b.k){
+    case"h2":case"h3":case"p":case"ul":case"ol":return !String(b.t||"").trim();
+    case"steps":return !(b.items||[]).some(function(x){return (x.t||"").trim()||(x.d||"").trim()});
+    case"box":return !String(b.t||"").trim();
+    case"img":return !(b.data||b.src);
+    case"faq":return !(b.q||"").trim()&&!(b.a||"").trim();
+    case"video":return !ytId(b.yt);
+    case"raw":return !String(b.html||"").trim();
+  }
+  return false;
+}
+function genBlock(b,o){
+  o=o||{};
+  switch(b.k){
+    case"h2":return "<h2>"+esc(b.t)+"</h2>";
+    case"h3":return "<h3>"+esc(b.t)+"</h3>";
+    case"p":return "<p>"+mk2html(b.t)+"</p>";
+    case"ul":case"ol":{
+      var it=String(b.t).split("\n").map(function(x){return x.trim()}).filter(Boolean);
+      return "<"+b.k+">\n"+it.map(function(x){return "<li>"+mk2html(x)+"</li>"}).join("\n")+"\n</"+b.k+">";
+    }
+    case"steps":
+      return '<ol class="steps">\n'+(b.items||[]).filter(function(x){return (x.t||"").trim()||(x.d||"").trim()}).map(function(x){return "<li><b>"+esc((x.t||"").trim())+"</b>"+mk2html(x.d||"")+"</li>"}).join("\n")+"\n</ol>";
+    case"box":{
+      var cls="box"+(b.kind==="warn"?" warn":b.kind==="exp"?" exp":b.kind==="src"?" src":"");
+      return '<div class="'+cls+'"><b>'+esc(b.label||BOXL[b.kind]||"")+"</b> "+mk2html(b.t)+"</div>";
+    }
+    case"img":{
+      var src=o.preview&&b.data?b.data:(b.name?"img/"+b.name:b.src);
+      return '<figure class="shot"><img src="'+esc(src)+'" alt="'+esc(b.alt)+'"'+(b.w?' width="'+b.w+'" height="'+b.h+'"':"")+' loading="lazy" decoding="async">'+(b.cap?"<figcaption>"+esc(b.cap)+"</figcaption>":"")+"</figure>";
+    }
+    case"faq":return "<details><summary>"+esc(b.q)+"</summary><p>"+mk2html(b.a)+"</p></details>";
+    case"video":{var id=ytId(b.yt);if(b.bare)return '<div class="vid" data-yt="'+id+'"></div>';var vh=b.href&&b.href.indexOf(id)>=0?b.href:"https://www.youtube.com/watch?v="+id;return '<div class="vid" data-yt="'+id+'"><a class="go" href="'+esc(vh)+'" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i><span>'+esc(b.label||"वीडियो देखिए")+'<small>'+esc(b.sub||"YouTube पर पूरा प्रोसेस स्क्रीन पर देखिए")+'</small></span></a></div>'}
+    case"raw":return b.html;
+  }
+  return "";
+}
+function parseBlock(c){
+  var T=c.tagName,cls=(c.getAttribute("class")||"").trim(),b=null;
+  function ok(x){
+    var g=genBlock(x);
+    if(norm(textOf(g))!==norm(c.textContent))return null;
+    if(countTag(g,"a")!==c.querySelectorAll("a").length)return null;
+    return x;
+  }
+  if((T==="H2"||T==="H3")&&!cls&&!c.children.length&&c.attributes.length===0) b=ok({k:T.toLowerCase(),t:c.textContent.trim()});
+  else if(T==="P"&&c.attributes.length===0){var mk=safeMk(c);if(mk!==null)b=ok({k:"p",t:mk})}
+  else if((T==="UL"||T==="OL")&&!cls&&c.attributes.length===0){
+    var ls=[],bad=false;$$(":scope > li",c).forEach(function(li){var m=li.attributes.length?null:safeMk(li);if(m===null||m.indexOf("\n")>=0)bad=true;else ls.push(m)});
+    if(!bad&&ls.length&&c.children.length===ls.length)b=ok({k:T.toLowerCase(),t:ls.join("\n")});
+  }
+  else if(T==="OL"&&cls==="steps"){
+    var items=[],bad2=false;
+    $$(":scope > li",c).forEach(function(li){
+      var f=li.firstElementChild,first=li.firstChild;
+      while(first&&first.nodeType===3&&!first.nodeValue.trim())first=first.nextSibling;
+      if(!f||f.tagName!=="B"||first!==f||li.attributes.length){bad2=true;return}
+      var cl=li.cloneNode(true);cl.removeChild(cl.firstElementChild);
+      var d=safeMk(cl);if(d===null){bad2=true;return}
+      items.push({t:f.textContent.trim(),d:d});
+    });
+    if(!bad2&&items.length&&c.children.length===items.length)b=ok({k:"steps",items:items});
+  }
+  else if(T==="DETAILS"&&c.attributes.length===0){
+    var s=c.querySelector("summary"),ps=$$(":scope > p",c);
+    if(s&&ps.length===1&&c.children.length===2&&!s.children.length){var a=safeMk(ps[0]);if(a!==null)b=ok({k:"faq",q:s.textContent.trim(),a:a})}
+  }
+  else if((T==="DIV"||T==="ASIDE")&&/^box( warn| exp| src)?$/.test(cls)){
+    var fb=c.firstElementChild,fn=c.firstChild;
+    while(fn&&fn.nodeType===3&&!fn.nodeValue.trim())fn=fn.nextSibling;
+    if(fb&&fb.tagName==="B"&&fn===fb&&c.attributes.length===1){
+      var cl2=c.cloneNode(true);cl2.removeChild(cl2.querySelector("b"));
+      var tx=safeMk(cl2);
+      if(tx!==null){var kind=/warn/.test(cls)?"warn":/exp/.test(cls)?"exp":/src/.test(cls)?"src":"tip";b=ok({k:"box",kind:kind,label:fb.textContent.trim(),t:tx})}
+    }
+  }
+  else if(T==="FIGURE"&&cls==="shot"){
+    var im=c.querySelector("img"),fc=c.querySelector("figcaption");
+    if(im&&c.children.length===(fc?2:1)){
+      var sr=im.getAttribute("src")||"";
+      b={k:"img",src:sr,name:/^img\//.test(sr)?sr.slice(4):"",alt:im.getAttribute("alt")||"",cap:fc?fc.textContent.trim():"",w:+im.getAttribute("width")||0,h:+im.getAttribute("height")||0};
+    }
+  }
+  else if(T==="DIV"&&cls==="vid"){
+    var y=c.getAttribute("data-yt")||"",va=c.querySelector("a.go"),vs=va&&va.querySelector("span"),vm=vs&&vs.querySelector("small");
+    return {k:"video",yt:y,_empty:!y,bare:!va,href:va?va.getAttribute("href"):"",label:vs&&vs.firstChild&&vs.firstChild.nodeType===3?vs.firstChild.nodeValue.trim():"",sub:vm?vm.textContent.trim():""};
+  }
+  return b||{k:"raw",html:c.outerHTML};
+}
+function parseGuide(html,slug){
+  var doc=parseHtml(html),art=doc.querySelector("article");if(!art)return null;
+  var q=function(s){return doc.querySelector(s)};
+  var m={slug:slug,isNew:false,title:(art.querySelector("h1")||{textContent:""}).textContent.trim(),
+    desc:(q("meta[name=description]")||{content:""}).content||"",tag:((art.querySelector(".meta .tag")||{textContent:""}).textContent||"").trim(),
+    type:"process",lead:"",blocks:[],tail:"",published:"",date:"",droppedVideo:0,related:[],disc:""};
+  $$('script[type="application/ld+json"]',doc).forEach(function(s){try{var j=JSON.parse(s.textContent);if(j["@type"]==="Article"){m.published=j.datePublished||"";m.date=j.dateModified||j.datePublished||""}}catch(e){}});
+  if(/Study|AI for/i.test(m.tag))m.type="notes";
+  var nodes=[].slice.call(art.childNodes),i=0,leadDone=false;
+  for(;i<nodes.length;i++){
+    var c=nodes[i];
+    if(c.nodeType===3){if(c.nodeValue.trim())m.blocks.push({k:"raw",html:esc(c.nodeValue.trim())});continue}
+    if(c.nodeType===8){m.blocks.push({k:"raw",html:"<!--"+c.data+"-->"});continue}
+    if(c.nodeType!==1)continue;
+    if(c.matches("p.crumb,h1,p.meta"))continue;
+    if(c.matches("div.disc,aside.lmsbox"))break;
+    if(c.matches("p.lead")&&!leadDone){var lm=safeMk(c);if(lm!==null){m.lead=lm;leadDone=true;continue}}
+    var b=parseBlock(c);
+    if(b.k==="video"&&b._empty){m.droppedVideo++;continue}
+    delete b._empty;
+    m.blocks.push(b);
+  }
+  m.tail=nodes.slice(i).map(function(n){return n.nodeType===1?n.outerHTML:n.nodeType===8?"<!--"+n.data+"-->":n.nodeType===3?n.nodeValue:""}).join("\n");
+  return m;
+}
+
+/* ---------- build ---------- */
+var AUTHOR_BOX='<aside class="box"><b>✍️ लेखक और जाँच</b><p style="margin:6px 0 0">लेखक: Sanjeev Chauhan, University Gyaan (हापुड़)। हम official स्रोत देखकर जानकारी लिखते हैं और नियम बदलने पर गाइड अपडेट करते हैं। कोई ग़लती दिखे तो <a href="../contact.html">हमें बताइए</a>। हमारी <a href="../editorial-policy.html">संपादकीय नीति</a> पढ़िए।</p></aside>';
+var LMS_BOX='<aside class="lmsbox"><b>📚 Notes, Videos aur Practice Material</b><p>इस टॉपिक की पढ़ाई के लिए University Gyaan के PDF नोट्स, वीडियो क्लास और टेस्ट देखें। पहले फ्री प्रीव्यू देखें, पसंद आए तभी आगे बढ़ें।</p><a class="lmsbtn" href="https://lms.universitygyaan.in/" target="_blank" rel="noopener">फ्री प्रीव्यू देखें →</a></aside>';
+var DEF_DISC="यह गाइड सामान्य प्रक्रिया बताती है। वेबसाइट और तरीका बदल सकता है। सही और अंतिम जानकारी के लिए official notice ही मानें।";
+function buildTail(m){
+  if(!m.isNew)return m.tail;
+  var rel=(m.related||[]).map(function(s){var g=S.guides.filter(function(x){return x.slug===s})[0];return g?'<a href="'+esc(s)+'.html">'+esc(g.model.title)+"<small>"+esc(g.model.desc)+"</small></a>":""}).join("");
+  return '<div class="disc">'+esc(m.disc||DEF_DISC)+"</div>\n\n"+LMS_BOX+"\n"+AUTHOR_BOX+"\n"+(rel?'<h2>ये भी पढ़िए</h2><div class="rel">'+rel+"</div>":"");
+}
+function buildArticle(m,o){
+  var h1='<article>\n<p class="crumb"><a href="../">Home</a> › <a href="./">Guides</a> › '+esc(m.tag)+"</p>\n<h1>"+esc(m.title)+'</h1>\n<p class="meta"><span class="tag">'+esc(m.tag)+"</span>अपडेट: "+hiDate(m.date)+" · लेखक: Sanjeev Chauhan, University Gyaan</p>\n\n";
+  if(m.lead&&m.lead.trim())h1+='<p class="lead">'+mk2html(m.lead)+"</p>\n";
+  m.blocks.forEach(function(b){if(!isEmpty(b))h1+=genBlock(b,o)+"\n"});
+  return h1+buildTail(m)+"\n</article>";
+}
+function ldJson(o){return '<script type="application/ld+json">'+JSON.stringify(o).replace(/</g,"\\u003c")+"<\/script>"}
+function fullUrl(m){return "https://universitygyaan.in/guides/"+m.slug+".html"}
+function buildFile(m,base,o){
+  var html=base||TEMPLATE,url=fullUrl(m),ttl=m.title+" – University Gyaan";
+  var imgs=m.blocks.filter(function(b){return b.k==="img"&&!isEmpty(b)}).map(function(b){return "https://universitygyaan.in/guides/img/"+(b.name||String(b.src).replace(/^img\//,""))});
+  var art={"@context":"https://schema.org","@type":"Article",headline:m.title,description:m.desc,datePublished:m.published||m.date,dateModified:m.date,inLanguage:"hi",author:{"@type":"Person",name:"Sanjeev Chauhan"},publisher:{"@type":"Organization",name:"University Gyaan",logo:{"@type":"ImageObject",url:"https://universitygyaan.in/logo.png"}},mainEntityOfPage:url};
+  if(imgs.length)art.image=imgs;
+  var faqs=m.blocks.filter(function(b){return b.k==="faq"&&!isEmpty(b)});
+  var faq=faqs.length?{"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(function(f){return {"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:textOf(mk2html(f.a))}}})}:null;
+  var rep=function(re,val){html=html.replace(re,function(){return val})};
+  rep(/<title>[\s\S]*?<\/title>/,"<title>"+esc(ttl)+"</title>");
+  rep(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(m.desc)+'">');
+  rep(/<meta property="og:title" content="[^"]*">/,'<meta property="og:title" content="'+esc(ttl)+'">');
+  rep(/<meta property="og:description" content="[^"]*">/,'<meta property="og:description" content="'+esc(m.desc)+'">');
+  rep(/<meta property="og:url" content="[^"]*">/,'<meta property="og:url" content="'+url+'">');
+  rep(/<link rel="canonical" href="[^"]*">/,'<link rel="canonical" href="'+url+'">');
+  var haveFaq=false,seenArt=false;
+  html=html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,function(s){
+    if(/"@type":\s*"FAQPage"/.test(s)){haveFaq=true;return faq?ldJson(faq):""}
+    if(/"@type":\s*"Article"/.test(s)){seenArt=true;return ldJson(art)+((!haveFaq&&faq&&!/FAQPage/.test(html))?"\n"+ldJson(faq):"")}
+    return s;
+  });
+  if(!seenArt)html=html.replace("</head>",function(){return ldJson(art)+(faq?"\n"+ldJson(faq):"")+"\n</head>"});
+  html=html.replace(/<article>[\s\S]*<\/article>/,function(){return buildArticle(m,o)});
+  return html;
+}
+function plainText(m){
+  var t=[m.lead||""];
+  m.blocks.forEach(function(b){if(b.k==="img"||b.k==="video"||isEmpty(b))return;t.push(textOf(genBlock(b)))});
+  return t.join("\n");
+}
+
+/* ---------- similarity ---------- */
+function shingles(text,n){var w=words(text),s=new Set();for(var i=0;i+n<=w.length;i++)s.add(w.slice(i,i+n).join(" "));return s}
+function overlap(m,others){
+  var mine=shingles(plainText(m),5),res={max:0,maxWith:"",union:0,lines:[]};
+  if(!mine.size)return res;
+  var un=new Set();
+  others.forEach(function(o){
+    if(o.slug===m.slug)return;
+    if(!o._sh)o._sh=shingles(o.text,5);
+    var c=0;mine.forEach(function(x){if(o._sh.has(x)){c++;un.add(x)}});
+    var f=c/mine.size;if(f>res.max){res.max=f;res.maxWith=o.model.title;res.maxSlug=o.slug}
+  });
+  res.union=un.size/mine.size;
+  String(plainText(m)).split(/[।.?!\n]+/).forEach(function(sn){
+    var w=words(sn);if(w.length<7)return;
+    var sh=[];for(var i=0;i+5<=w.length;i++)sh.push(w.slice(i,i+5).join(" "));
+    var hit=sh.filter(function(x){return un.has(x)}).length;
+    if(hit/sh.length>=0.6)res.lines.push(sn.trim());
+  });
+  return res;
+}
+
+/* ---------- checks ---------- */
+function runChecks(m,others,existingSlugs){
+  var R=[];function add(lvl,ok,msg,hint){R.push({lvl:lvl,ok:!!ok,msg:msg,hint:hint||""})}
+  var t=(m.title||"").trim(),d=(m.desc||"").trim();
+  add("must",t.length>=25&&t.length<=90,"Title: "+t.length+" अक्षर (25 से 90 चाहिए)","ऐसा शीर्षक लिखिए जो खोजने वाला सचमुच टाइप करे, जैसे “CCSU Exam Form कैसे भरें – 2026 की पूरी गाइड”।");
+  add("must",d.length>=80&&d.length<=160,"Description: "+d.length+" अक्षर (80 से 160 चाहिए)","एक-दो लाइन में बताइए कि इस पेज पर पाठक को क्या मिलेगा।");
+  var sl=m.slug||"";
+  add("must",/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sl)&&sl.length<=80,"Slug (पेज का नाम) सही नहीं है","सिर्फ़ छोटे अंग्रेज़ी अक्षर, अंक और - : जैसे ccsu-exam-form-2026");
+  if(m.isNew)add("must",existingSlugs.indexOf(sl)<0,"यह slug पहले से मौजूद है","कोई दूसरा नाम चुनिए।");
+  add("must",!!(m.tag||"").trim(),"Category (tag) खाली है","जैसे CCSU · Exam Form");
+  var body=plainText(m),wc=words(body).length,min=m.type==="process"?700:600;
+  add("must",wc>=min,"शब्द: "+wc+" (कम से कम "+min+" चाहिए)","पाठक के लिए जो सचमुच काम का है वह और विस्तार से लिखिए। बेवजह शब्द मत बढ़ाइए।");
+  var imgs=m.blocks.filter(function(b){return b.k==="img"&&!isEmpty(b)});
+  add(m.type==="process"?"must":"should",imgs.length>=(m.type==="process"?2:1),"आपके अपने Screenshots: "+imgs.length+(m.type==="process"?" (कम से कम 2 चाहिए)":" (1 हो तो बेहतर)"),"Official site के असली screenshot लगाइए। निजी जानकारी 🛡 से छुपा दीजिए।");
+  add("must",imgs.every(function(b){return (b.alt||"").trim().length>=8}),"हर Screenshot का alt text (कम से कम 8 अक्षर) चाहिए","बताइए कि तस्वीर में क्या दिख रहा है, जैसे “Samarth portal का login पेज”।");
+  var exp=m.blocks.filter(function(b){return b.k==="box"&&b.kind==="exp"&&!isEmpty(b)});
+  var expW=exp.reduce(function(a,b){return a+words(b.t).length},0);
+  add("must",expW>=40,"“मेरा अनुभव” box: "+expW+" शब्द (कम से कम 40 चाहिए)","आपने खुद क्या किया, कहाँ अटके, क्या हल निकला — यही वह चीज़ है जो कोई दूसरी site कॉपी नहीं कर सकती।");
+  var src=m.blocks.filter(function(b){return b.k==="box"&&b.kind==="src"&&!isEmpty(b)&&/\]\(https?:\/\//.test(b.t)});
+  add("must",src.length>=1,"Official स्रोत का link (https://…) वाला box चाहिए","[ccsuniversity.ac.in](https://ccsuniversity.ac.in) जैसा link डालिए और लिखिए कि कब जाँचा।");
+  var faqs=m.blocks.filter(function(b){return b.k==="faq"&&!isEmpty(b)&&(b.q||"").trim()&&(b.a||"").trim()});
+  add("must",faqs.length>=2,"सवाल-जवाब: "+faqs.length+" (कम से कम 2 चाहिए)","वही सवाल लिखिए जो students आपसे सचमुच पूछते हैं।");
+  var h2=m.blocks.filter(function(b){return b.k==="h2"&&!isEmpty(b)}).length;
+  add("should",h2>=3,"उप-शीर्षक (H2): "+h2+" (3 या ज़्यादा बेहतर)","लंबा लेख हिस्सों में बाँटिए।");
+  var lw=words(m.lead||"").length;
+  add("should",lw>=25&&lw<=90,"शुरुआती परिचय: "+lw+" शब्द (25 से 90 बेहतर)","पहले 2-3 लाइन में बताइए कि यह गाइड किसके काम की है।");
+  var fp=(body.match(/मैंने|मेरे|मेरा|मेरी|मुझे|हमने|हमारे/g)||[]).length;
+  add("should",fp>=3,"आपकी अपनी आवाज़: "+fp+" बार (“मैंने/मेरा/हमने”)","थोड़ा अपने अनुभव के शब्दों में लिखिए, सिर्फ़ सरकारी भाषा नहीं।");
+  var ov=overlap(m,others);
+  add("must",ov.max<0.25&&ov.union<0.35,"दूसरी guides से मिलान: सबसे ज़्यादा "+Math.round(ov.max*100)+"%"+(ov.maxWith?" ("+ov.maxWith.slice(0,40)+"…)":"")+", कुल "+Math.round(ov.union*100)+"%","25% से कम होना चाहिए। नीचे जो लाइनें दोहराई हुई दिखें, उन्हें अपने शब्दों में बदलिए।");
+  var bad=/lorem|todo|xxxx|\.{4,}|\[\s*\]/i.test(body);
+  add("must",!bad,"अधूरा / placeholder text मिला (TODO, lorem, …. आदि)","उसे पूरा कीजिए या हटाइए।");
+  var raws=m.blocks.filter(function(b){return b.k==="raw"&&/<script|\son\w+\s*=|javascript:/i.test(b.html)});
+  add("must",!raws.length,"HTML block में script/unsafe code है","उसे हटाइए।");
+  var emp=m.blocks.filter(isEmpty).length;
+  add("should",!emp,emp+" खाली block हैं (ये publish में नहीं जाएँगे)","भर दीजिए या 🗑 कर दीजिए।");
+  var okDate=/^\d{4}-\d\d-\d\d$/.test(m.date||"")&&m.date<=today();
+  add("must",okDate,"अपडेट/जाँच की तारीख़ सही नहीं है","आज या पुरानी तारीख़ ही चलेगी।");
+  add("should",m.blocks.some(function(b){return b.k==="video"&&!isEmpty(b)}),"YouTube वीडियो नहीं जुड़ा","अगर इस topic पर आपका वीडियो है तो जोड़िए, यह भरोसा बढ़ाता है।");
+  return {list:R,overlap:ov,words:wc,pass:R.filter(function(x){return x.lvl==="must"&&!x.ok}).length===0};
+}
+
+/* ---------- state ---------- */
+var S={cfg:{owner:"UniversityGyaan",repo:"UG-Website",branch:"main",token:"",strict:true},guides:[],cur:null,curBase:"",view:"list",dirty:false,loaded:false};
+function loadCfg(){try{var c=JSON.parse(lsGet("ugg_cfg")||"{}");for(var k in c)S.cfg[k]=c[k]}catch(e){}}
+function saveCfg(){lsSet("ugg_cfg",JSON.stringify(S.cfg))}
+
+/* ---------- GitHub ---------- */
+function gh(path,o){
+  o=o||{};
+  var hd={"Accept":o.raw?"application/vnd.github.raw+json":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  if(S.cfg.token)hd.Authorization="Bearer "+S.cfg.token;
+  if(o.body)hd["Content-Type"]="application/json";
+  return fetch("https://api.github.com"+path,{method:o.method||"GET",headers:hd,body:o.body?JSON.stringify(o.body):undefined}).then(function(r){
+    if(!r.ok)return r.text().then(function(t){var e=new Error(r.status+" "+t.slice(0,160));e.status=r.status;throw e});
+    return o.raw?r.text():r.json();
+  });
+}
+function rp(){return "/repos/"+S.cfg.owner+"/"+S.cfg.repo}
+function getRaw(path){return gh(rp()+"/contents/"+path.split("/").map(encodeURIComponent).join("/")+"?ref="+encodeURIComponent(S.cfg.branch),{raw:true})}
+function loadGuides(){
+  $("#listMsg").textContent="Guides लोड हो रही हैं…";
+  return gh(rp()+"/contents/guides?ref="+encodeURIComponent(S.cfg.branch)).then(function(ls){
+    var files=ls.filter(function(f){return /\.html$/.test(f.name)&&f.name!=="index.html"&&f.name!=="study-material.html"});
+    var out=[],i=0;
+    function worker(){
+      if(i>=files.length)return Promise.resolve();
+      var f=files[i++];
+      return getRaw("guides/"+f.name).then(function(html){
+        var slug=f.name.replace(/\.html$/,""),m=parseGuide(html,slug);
+        if(m)out.push({slug:slug,html:html,model:m,text:plainText(m)});
+      }).catch(function(){}).then(worker);
+    }
+    return Promise.all([worker(),worker(),worker(),worker(),worker()]).then(function(){
+      out.sort(function(a,b){return (b.model.date||"").localeCompare(a.model.date||"")});
+      S.guides=out;S.loaded=true;
+      $("#listMsg").textContent=out.length+" guides मिलीं।";
+    });
+  });
+}
+
+/* ---------- drafts (IndexedDB) ---------- */
+function idb(){return new Promise(function(res,rej){try{var r=indexedDB.open("ugg",1);r.onupgradeneeded=function(){r.result.createObjectStore("d")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}})}
+function dPut(k,v){return idb().then(function(db){return new Promise(function(res){var t=db.transaction("d","readwrite");t.objectStore("d").put(v,k);t.oncomplete=res;t.onerror=res})}).catch(function(){})}
+function dGet(k){return idb().then(function(db){return new Promise(function(res){var r=db.transaction("d").objectStore("d").get(k);r.onsuccess=function(){res(r.result)};r.onerror=function(){res(null)}})}).catch(function(){return null})}
+function dDel(k){return idb().then(function(db){return new Promise(function(res){var t=db.transaction("d","readwrite");t.objectStore("d").delete(k);t.oncomplete=res;t.onerror=res})}).catch(function(){})}
+var saveT=null;
+function touch(){S.dirty=true;clearTimeout(saveT);saveT=setTimeout(function(){if(S.cur)dPut("g:"+(S.cur.isNew?"__new":S.cur.slug),{m:S.cur,t:Date.now()})},1200)}
+
+/* ---------- navigation ---------- */
+function go(v){
+  S.view=v;
+  ["list","write","check","prev","pub"].forEach(function(x){var el=$("#v"+x.charAt(0).toUpperCase()+x.slice(1));if(el)el.classList.toggle("hidden",x!==v)});
+  $$(".bn button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v);if(b.dataset.v!=="list")b.disabled=!S.cur});
+  if(v==="list")renderList();if(v==="write")renderWrite();if(v==="check")renderCheck();if(v==="prev")renderPrev();if(v==="pub")renderPub();
+  window.scrollTo(0,0);
+}
+
+/* ---------- list ---------- */
+function statusOf(g){
+  if(!g._st)g._st=runChecks(g.model,S.guides,S.guides.map(function(x){return x.slug}));
+  return g._st;
+}
+function renderList(){
+  var box=$("#gl"),q=($("#q").value||"").toLowerCase();box.innerHTML="";
+  if(!S.loaded){box.appendChild(h("p",{class:"hint"},"सूची खाली है। ⚙ Setting में token डालकर ↻ दबाइए।"));return}
+  var pass=0;
+  S.guides.forEach(function(g){if(statusOf(g).pass)pass++});
+  box.appendChild(h("p",{class:"hint"},"जाँच में पास: "+pass+" / "+S.guides.length+" (बाक़ी में सुधार चाहिए)"));
+  S.guides.filter(function(g){return !q||(g.model.title+g.slug+g.model.tag).toLowerCase().indexOf(q)>=0}).forEach(function(g){
+    var st=statusOf(g),must=st.list.filter(function(x){return x.lvl==="must"&&!x.ok}).length;
+    box.appendChild(h("button",{class:"gi",type:"button",onclick:function(){openGuide(g.slug)}},
+      h("span",{class:"pill"},g.model.tag||"—"),
+      must?h("span",{class:"pill bad"},"⚠ "+must+" काम बाकी"):h("span",{class:"pill ok"},"✅ तैयार"),
+      h("b",{},g.model.title),
+      h("small",{},hiDate(g.model.date)+" · "+st.words+" शब्द · overlap "+Math.round(st.overlap.max*100)+"%")));
+  });
+}
+function openGuide(slug){
+  var g=S.guides.filter(function(x){return x.slug===slug})[0];if(!g)return;
+  var base=JSON.parse(JSON.stringify(g.model));
+  dGet("g:"+slug).then(function(d){
+    if(d&&d.m&&confirm("इस guide का अधूरा draft मिला ("+new Date(d.t).toLocaleString()+"). Draft खोलें? (Cancel = GitHub वाला original)")){S.cur=d.m}
+    else{S.cur=base;dDel("g:"+slug)}
+    S.curBase=g.html;S.dirty=false;
+    if(!S.cur.date||S.cur.date<today())S.cur.date=today();
+    go("write");
+  });
+}
+function newGuide(){
+  dGet("g:__new").then(function(d){
+    var m;
+    if(d&&d.m&&confirm("नई guide का अधूरा draft मिला। उसे खोलें? (Cancel = बिल्कुल नई)")){m=d.m}
+    else{
+      dDel("g:__new");
+      m={slug:"",isNew:true,title:"",desc:"",tag:"",type:"process",lead:"",blocks:[],tail:"",published:today(),date:today(),droppedVideo:0,related:[],disc:DEF_DISC};
+      m.blocks=skeleton();
+    }
+    S.cur=m;S.curBase="";S.dirty=false;go("write");
+  });
+}
+function skeleton(){
+  return [{k:"h2",t:""},{k:"p",t:""},{k:"h2",t:""},{k:"steps",items:[{t:"",d:""},{t:"",d:""},{t:"",d:""}]},{k:"img",src:"",data:"",name:"",alt:"",cap:"",w:0,h:0},{k:"box",kind:"exp",label:BOXL.exp,t:""},{k:"box",kind:"warn",label:BOXL.warn,t:""},{k:"img",src:"",data:"",name:"",alt:"",cap:"",w:0,h:0},{k:"box",kind:"src",label:BOXL.src,t:""},{k:"h2",t:"अक्सर पूछे जाने वाले सवाल"},{k:"faq",q:"",a:""},{k:"faq",q:"",a:""}];
+}
+
+/* ---------- editor ---------- */
+function grow(t){t.style.height="auto";t.style.height=Math.min(600,t.scrollHeight+4)+"px"}
+function field(label,el,hint,cnt){
+  var lab=h("label",{class:"f"},label,cnt?h("span",{class:"cnt",id:cnt}):null);
+  return h("div",{},lab,el,hint?h("p",{class:"hint"},hint):null);
+}
+function ta(val,on,ph,rows){var t=h("textarea",{placeholder:ph||"",rows:rows||3,value:val||"",oninput:function(){on(t.value);grow(t);touch()}});setTimeout(function(){grow(t)},0);return t}
+function tx(val,on,ph,type){var t=h("input",{type:type||"text",placeholder:ph||"",value:val||"",oninput:function(){on(t.value);touch()}});return t}
+function renderWrite(){
+  var m=S.cur,v=$("#vWrite");v.innerHTML="";if(!m)return;
+  var slugIn=tx(m.slug,function(x){m.slug=x.toLowerCase().replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-")},"ccsu-exam-form-2026");
+  if(!m.isNew)slugIn.disabled=true;
+  var tagList=h("datalist",{id:"tags"});
+  var tags={};S.guides.forEach(function(g){if(g.model.tag)tags[g.model.tag]=1});Object.keys(tags).forEach(function(t){tagList.appendChild(h("option",{value:t}))});
+  var tagIn=tx(m.tag,function(x){m.tag=x},"CCSU · Exam Form");tagIn.setAttribute("list","tags");
+  var typeSel=h("select",{onchange:function(){m.type=typeSel.value;touch()}},h("option",{value:"process"},"Process guide (form भरना, देखना, बनाना…)"),h("option",{value:"notes"},"Notes / Study material"));typeSel.value=m.type;
+  var titleIn=tx(m.title,function(x){m.title=x;$("#cTitle").textContent=x.length+"/90";if(m.isNew&&!slugIn._man){var s=x.toLowerCase().match(/[a-z0-9]+/g);if(s&&s.length>=2){m.slug=s.join("-").slice(0,70);slugIn.value=m.slug}}},"जैसे: CCSU Exam Form कैसे भरें – 2026 की पूरी गाइड");
+  slugIn.addEventListener("input",function(){slugIn._man=true});
+  var descIn=ta(m.desc,function(x){m.desc=x;$("#cDesc").textContent=x.length+"/160"},"पाठक को इस पेज पर क्या मिलेगा, 80-160 अक्षर में",2);
+  var dateIn=tx(m.date,function(x){m.date=x},"","date");
+  var top=h("div",{class:"card"},
+    h("div",{class:"hint"},m.isNew?"नई guide":"Edit: "+m.slug+".html"),
+    field("Title",titleIn,null,"cTitle"),
+    field("Description (Google में दिखेगा)",descIn,null,"cDesc"),
+    h("div",{class:"row"},h("div",{class:"grow"},field("Page का नाम (slug)",slugIn,m.isNew?"सिर्फ़ अंग्रेज़ी छोटे अक्षर और -":"बाद में बदला नहीं जा सकता")),h("div",{class:"grow"},field("Category",tagIn,null))),
+    h("div",{class:"row"},h("div",{class:"grow"},field("किस तरह की guide",typeSel,null)),h("div",{class:"grow"},field("आख़िरी जाँच / अपडेट की तारीख़",dateIn,"जिस दिन आपने official स्रोत दोबारा देखा, वही तारीख़"))),
+    field("शुरुआती परिचय (2-3 लाइन)",ta(m.lead,function(x){m.lead=x},"यह गाइड किसके काम की है और इसमें क्या मिलेगा",3),"**मोटा** और [नाम](https://link) चलता है"));
+  if(m.droppedVideo)top.appendChild(h("p",{class:"hint warn"},"ℹ️ इस guide में "+m.droppedVideo+" खाली “वीडियो देखिए” box था (असली video नहीं जुड़ा था)। वह हटा दिया गया है। असली वीडियो हो तो नीचे ▶ वीडियो block जोड़िए।"));
+  v.appendChild(top);
+  if(m.isNew){
+    var relBox=h("div",{class:"card"},h("b",{},"🔗 ये भी पढ़िए (3 चुनिए)"),h("div",{class:"hint"},"पाठक को आगे पढ़ने के लिए"));
+    S.guides.forEach(function(g){var c=h("input",{type:"checkbox"});c.checked=m.related.indexOf(g.slug)>=0;c.onchange=function(){var i=m.related.indexOf(g.slug);if(c.checked&&i<0)m.related.push(g.slug);if(!c.checked&&i>=0)m.related.splice(i,1);touch()};relBox.appendChild(h("label",{class:"chk"},c,h("span",{},g.model.title)))});
+    v.appendChild(relBox);
+  }
+  var bl=h("div",{id:"blks"});
+  m.blocks.forEach(function(b,i){bl.appendChild(blockCard(b,i))});
+  v.appendChild(bl);
+  var addBar=h("div",{class:"card"},h("b",{},"＋ नया हिस्सा जोड़िए"),h("div",{class:"add",style:"margin-top:8px"},
+    addBtn("बड़ा शीर्षक",{k:"h2",t:""}),addBtn("पैराग्राफ़",{k:"p",t:""}),addBtn("Steps",{k:"steps",items:[{t:"",d:""}]}),addBtn("सूची",{k:"ul",t:""}),
+    addBtn("🖼 Screenshot",{k:"img",src:"",data:"",name:"",alt:"",cap:"",w:0,h:0}),addBtn("🧑‍💻 मेरा अनुभव",{k:"box",kind:"exp",label:BOXL.exp,t:""}),
+    addBtn("💡 ध्यान दें",{k:"box",kind:"tip",label:BOXL.tip,t:""}),addBtn("⚠️ चेतावनी",{k:"box",kind:"warn",label:BOXL.warn,t:""}),
+    addBtn("🔗 Official स्रोत",{k:"box",kind:"src",label:BOXL.src,t:""}),addBtn("❓ सवाल-जवाब",{k:"faq",q:"",a:""}),addBtn("▶ वीडियो",{k:"video",yt:""})));
+  v.appendChild(addBar);
+  $("#cTitle").textContent=(m.title||"").length+"/90";$("#cDesc").textContent=(m.desc||"").length+"/160";
+}
+function addBtn(label,proto){return h("button",{class:"btn s",type:"button",onclick:function(){S.cur.blocks.push(JSON.parse(JSON.stringify(proto)));touch();renderWrite();setTimeout(function(){window.scrollTo(0,document.body.scrollHeight)},50)}},label)}
+var BNAME={h2:"बड़ा शीर्षक (H2)",h3:"उप-शीर्षक (H3)",p:"पैराग्राफ़",ul:"बुलेट सूची",ol:"नंबर वाली सूची",steps:"Steps (क़दम-दर-क़दम)",img:"🖼 Screenshot",faq:"❓ सवाल-जवाब",video:"▶ YouTube वीडियो",raw:"</> जैसा था वैसा (HTML)"};
+var BOXN={tip:"💡 ध्यान दें",warn:"⚠️ चेतावनी",exp:"🧑‍💻 मेरा अनुभव",src:"🔗 Official स्रोत"};
+function move(i,d){var a=S.cur.blocks,j=i+d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;touch();renderWrite()}
+function blockCard(b,i){
+  var title=b.k==="box"?BOXN[b.kind]:BNAME[b.k]||b.k;
+  var card=h("div",{class:"card blk "+(b.k==="box"?"box-"+b.kind:b.k==="img"?"img":"")},
+    h("div",{class:"bh"},h("b",{},(i+1)+". "+title),
+      h("button",{class:"btn s",type:"button",onclick:function(){move(i,-1)},"aria-label":"ऊपर"},"↑"),
+      h("button",{class:"btn s",type:"button",onclick:function(){move(i,1)},"aria-label":"नीचे"},"↓"),
+      h("button",{class:"btn s d",type:"button",onclick:function(){if(isEmpty(b)||confirm("यह हिस्सा हटाएँ?")){S.cur.blocks.splice(i,1);touch();renderWrite()}},"aria-label":"हटाइए"},"🗑")));
+  if(b.k==="h2"||b.k==="h3")card.appendChild(tx(b.t,function(x){b.t=x},"शीर्षक"));
+  else if(b.k==="p")card.appendChild(ta(b.t,function(x){b.t=x},"यहाँ लिखिए…",4));
+  else if(b.k==="ul"||b.k==="ol"){card.appendChild(ta(b.t,function(x){b.t=x},"हर लाइन = एक बिंदु",4));card.appendChild(h("p",{class:"hint"},"हर बिंदु नई लाइन में"))}
+  else if(b.k==="steps"){
+    b.items.forEach(function(it,j){
+      card.appendChild(h("div",{class:"card",style:"background:var(--bg)"},
+        h("div",{class:"bh"},h("b",{},"Step "+(j+1)),h("button",{class:"btn s",type:"button",onclick:function(){if(j>0){var t=b.items[j];b.items[j]=b.items[j-1];b.items[j-1]=t;touch();renderWrite()}}},"↑"),h("button",{class:"btn s d",type:"button",onclick:function(){b.items.splice(j,1);touch();renderWrite()}},"🗑")),
+        tx(it.t,function(x){it.t=x},"छोटा शीर्षक, जैसे: Samarth portal खोलिए"),
+        h("div",{style:"height:6px"}),
+        ta(it.d,function(x){it.d=x},"इस step में क्या करना है, कहाँ क्लिक करना है, क्या दिखेगा…",3)));
+    });
+    card.appendChild(h("button",{class:"btn s",type:"button",onclick:function(){b.items.push({t:"",d:""});touch();renderWrite()}},"＋ एक और Step"));
+  }
+  else if(b.k==="box"){
+    if(b.kind==="exp")card.appendChild(h("p",{class:"hint"},"आपने खुद क्या किया? कहाँ अटके? क्या हल निकला? (कम से कम 40 शब्द)"));
+    if(b.kind==="src")card.appendChild(h("p",{class:"hint"},"जैसे: [ccsuniversity.ac.in](https://ccsuniversity.ac.in) पर देखा। आख़िरी जाँच: "+hiDate(today())));
+    card.appendChild(tx(b.label,function(x){b.label=x},"box का शीर्षक"));
+    card.appendChild(h("div",{style:"height:6px"}));
+    card.appendChild(ta(b.t,function(x){b.t=x},"यहाँ लिखिए…",4));
+  }
+  else if(b.k==="img")imgCard(card,b);
+  else if(b.k==="faq"){card.appendChild(tx(b.q,function(x){b.q=x},"सवाल"));card.appendChild(h("div",{style:"height:6px"}));card.appendChild(ta(b.a,function(x){b.a=x},"जवाब…",3))}
+  else if(b.k==="video"){card.appendChild(tx(b.yt,function(x){b.yt=x},"YouTube link या 11 अक्षर की ID"));card.appendChild(h("p",{class:"hint"},"सिर्फ़ तभी जोड़िए जब वह वीडियो सचमुच बना हुआ हो"))}
+  else if(b.k==="raw"){card.appendChild(ta(b.html,function(x){b.html=x},"HTML",4));card.appendChild(h("p",{class:"hint"},"यह हिस्सा पुरानी guide से जैसा था वैसा रखा गया है। चाहें तो यहीं बदल सकते हैं।"))}
+  return card;
+}
+function imgSrcFor(b){return b.data||(b.name?new URL("guides/img/"+b.name,location.href).href:b.src?new URL("guides/"+b.src,location.href).href:"")}
+function imgCard(card,b){
+  var file=h("input",{type:"file",accept:"image/*",class:"hidden",onchange:function(){
+    var f=file.files&&file.files[0];if(!f)return;
+    compress(f).then(function(r){
+      b.data=r.data;b.w=r.w;b.h=r.h;b.name=(S.cur.slug||"guide")+"-"+Date.now().toString(36)+".jpg";b.src="img/"+b.name;touch();renderWrite();
+      toast("Screenshot जुड़ गया। अब 🛡 से निजी जानकारी छुपाइए।");
+    }).catch(function(){toast("यह तस्वीर नहीं खुल पाई")});
+  }});
+  var src=imgSrcFor(b);
+  if(src)card.appendChild(h("img",{class:"thumb",src:src,alt:""}));
+  card.appendChild(h("div",{class:"row"},
+    h("button",{class:"btn",type:"button",onclick:function(){file.click()}},src?"🔄 बदलिए":"📷 Screenshot चुनिए"),
+    b.data?h("button",{class:"btn",type:"button",onclick:function(){openShot(b)}},"🛡 निजी जानकारी छुपाइए"):null,file));
+  if(src){
+    card.appendChild(field("Alt text (तस्वीर में क्या दिख रहा है)",tx(b.alt,function(x){b.alt=x},"जैसे: Samarth portal का login पेज")));
+    card.appendChild(field("Caption (तस्वीर के नीचे, वैकल्पिक)",tx(b.cap,function(x){b.cap=x},"जैसे: यहाँ 'Exam Form' पर क्लिक करना है")));
+    if(b.data)card.appendChild(h("p",{class:"hint"},"साइज़: "+Math.round(b.data.length*0.75/1024)+" KB"));
+  }
+}
+function loadImage(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),i=new Image();i.onload=function(){URL.revokeObjectURL(u);res(i)};i.onerror=function(){rej(new Error("img"))};i.src=u})}
+function compress(file){
+  return loadImage(file).then(function(img){
+    var max=1280,w=img.naturalWidth,hh=img.naturalHeight,s=Math.min(1,max/w);w=Math.round(w*s);hh=Math.round(hh*s);
+    var c=document.createElement("canvas");c.width=w;c.height=hh;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,hh);x.drawImage(img,0,0,w,hh);
+    return {data:c.toDataURL("image/jpeg",.85),w:w,h:hh};
+  });
+}
+
+/* hide-area tool */
+var SH={rects:[],cur:null,base:null,blk:null};
+function shRedraw(){
+  var cv=$("#shotCv"),x=cv.getContext("2d");x.drawImage(SH.base,0,0);x.fillStyle="#000";
+  SH.rects.concat(SH.cur?[SH.cur]:[]).forEach(function(r){x.fillRect(r.x,r.y,r.w,r.h)});
+}
+function openShot(b){
+  var img=new Image();
+  img.onload=function(){
+    var cv=$("#shotCv");cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+    SH.base=img;SH.rects=[];SH.cur=null;SH.blk=b;shRedraw();$("#dShot").showModal();
+  };
+  img.src=b.data;
+}
+function initShot(){
+  var cv=$("#shotCv"),st=null;
+  function pt(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+  cv.addEventListener("pointerdown",function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}st=pt(e);SH.cur={x:st.x,y:st.y,w:0,h:0}});
+  cv.addEventListener("pointermove",function(e){if(!st)return;var p=pt(e);SH.cur={x:Math.min(st.x,p.x),y:Math.min(st.y,p.y),w:Math.abs(p.x-st.x),h:Math.abs(p.y-st.y)};shRedraw()});
+  function end(){if(!st)return;if(SH.cur&&SH.cur.w>4&&SH.cur.h>4)SH.rects.push(SH.cur);SH.cur=null;st=null;shRedraw()}
+  cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+  $("#shUndo").onclick=function(){SH.rects.pop();shRedraw()};
+  $("#shNo").onclick=function(){$("#dShot").close()};
+  $("#shOk").onclick=function(){SH.blk.data=cv.toDataURL("image/jpeg",.85);SH.blk._hid=(SH.blk._hid||0)+SH.rects.length;touch();$("#dShot").close();renderWrite();toast("छुपा दिया")};
+}
+
+/* ---------- check view ---------- */
+function curChecks(){return runChecks(S.cur,S.guides,S.guides.map(function(g){return g.slug}))}
+function renderCheck(){
+  var v=$("#vCheck");v.innerHTML="";var r=curChecks();
+  var must=r.list.filter(function(x){return x.lvl==="must"}),bad=must.filter(function(x){return !x.ok});
+  v.appendChild(h("div",{class:"card"},h("b",{},bad.length?"⚠ "+bad.length+" ज़रूरी काम बाकी":"✅ सभी ज़रूरी जाँच पास"),h("p",{class:"hint"},"ज़रूरी: "+(must.length-bad.length)+"/"+must.length+" पास · "+r.words+" शब्द. 🔴 वाले पूरे होने पर ही Publish खुलेगा।")));
+  function item(x){return h("div",{class:"chk"},h("i",{},x.ok?"✅":x.lvl==="must"?"🔴":"🟡"),h("div",{},x.msg,(!x.ok&&x.hint)?h("small",{},x.hint):null))}
+  r.list.filter(function(x){return !x.ok&&x.lvl==="must"}).forEach(function(x){v.appendChild(item(x))});
+  r.list.filter(function(x){return !x.ok&&x.lvl==="should"}).forEach(function(x){v.appendChild(item(x))});
+  if(r.overlap.lines.length){
+    v.appendChild(h("div",{class:"card"},h("b",{},"♻️ ये लाइनें दूसरी guides से मिलती हैं"),h("p",{class:"hint"},"इन्हें अपने शब्दों में, अपने उदाहरण के साथ लिखिए:"),r.overlap.lines.slice(0,8).map(function(l){return h("p",{style:"margin:6px 0;font-size:14.5px"},"• "+l)})));
+  }
+  r.list.filter(function(x){return x.ok}).forEach(function(x){v.appendChild(item(x))});
+}
+
+/* ---------- preview ---------- */
+function renderPrev(){
+  var v=$("#vPrev");v.innerHTML="";
+  var html=buildFile(S.cur,S.curBase||null,{preview:true});
+  html=html.replace(/<script[\s\S]*?<\/script>/g,"").replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/,"");
+  var base=new URL("guides/",location.href).href;
+  html=html.replace("<head>",'<head><base href="'+base+'"><style>'+PORTAL_CSS+"</style>");
+  var fr=h("iframe",{class:"pv",sandbox:"allow-same-origin",title:"preview"});fr.srcdoc=html;
+  v.appendChild(h("p",{class:"hint"},"असली page ऐसा ही दिखेगा (नीचे का footer और विज्ञापन वहाँ अलग से लगते हैं)।"));v.appendChild(fr);
+}
+
+/* ---------- publish ---------- */
+function b64utf(s){return btoa(unescape(encodeURIComponent(s)))}
+function renderPub(){
+  var v=$("#vPub");v.innerHTML="";var m=S.cur,r=curChecks(),strict=S.cfg.strict!==false;
+  var hasNew=m.blocks.some(function(b){return b.k==="img"&&b.data});
+  var priv=h("input",{type:"checkbox"}),own=h("input",{type:"checkbox"}),msg=h("input",{type:"text",value:(m.isNew?"नई guide: ":"Guide update: ")+(m.title||m.slug)});
+  var btn=h("button",{class:"btn g",type:"button"},"🚀 Publish करें"),log=h("div",{class:"prog",id:"plog"});
+  function upd(){btn.disabled=!S.cfg.token||(strict&&!r.pass)||!own.checked||(hasNew&&!priv.checked)}
+  priv.onchange=own.onchange=upd;
+  v.appendChild(h("div",{class:"card"},
+    h("b",{},m.isNew?"नई guide Publish":"Update Publish: "+m.slug),
+    h("p",{class:"hint"},"Publish होने पर ये बदलेंगे: guides/"+(m.slug||"…")+".html, guides/index.html (सूची), sitemap.xml"+(hasNew?", और आपके नए screenshots (guides/img/)":"")+"।"),
+    r.pass?h("p",{class:"ok"},"✅ सभी ज़रूरी जाँच पास"):h("p",{class:"bad"},"🔴 ज़रूरी जाँच बाकी हैं — ✅ जाँच टैब देखिए"),
+    !S.cfg.token?h("p",{class:"bad"},"⚙ Setting में GitHub token डालिए"):null,
+    hasNew?h("label",{class:"chk"},priv,h("span",{},"मैंने हर screenshot में Aadhaar, मोबाइल नंबर, OTP, password, नाम, ईमेल, QR जैसी निजी जानकारी छुपा दी है।")):null,
+    h("label",{class:"chk"},own,h("span",{},"यह guide मैंने खुद लिखी/जाँची है। किसी दूसरी site से कॉपी नहीं है और सिर्फ़ AI से बनाई हुई भी नहीं है।")),
+    h("label",{class:"f"},"Commit message"),msg,h("div",{style:"height:10px"}),btn));
+  v.appendChild(h("div",{class:"card"},log));
+  upd();
+  btn.onclick=function(){btn.disabled=true;publish(m,msg.value||"Guide update",log).then(function(url){
+    log.textContent+="\n\n🎉 हो गया! 1-2 मिनट में live: "+url+"\n\nअब Search Console → URL Inspection में यह link डालकर 'Request indexing' दबाइए।";
+    dDel("g:"+(m.isNew?"__new":m.slug));S.dirty=false;
+    return loadGuides().then(function(){var g=S.guides.filter(function(x){return x.slug===m.slug})[0];if(g){S.cur=JSON.parse(JSON.stringify(g.model));S.curBase=g.html}});
+  }).catch(function(e){log.textContent+="\n❌ गड़बड़: "+e.message+"\n\nकुछ भी आधा नहीं गया — दोबारा कोशिश कीजिए।";btn.disabled=false})};
+}
+function say(log,t){log.textContent+=(log.textContent?"\n":"")+t}
+function publish(m,message,log){
+  var L=function(t){say(log,t)};
+  var files=[],slug=m.slug,out={};
+  L("1/6 ताज़ा फ़ाइलें पढ़ रहे हैं…");
+  return Promise.all([getRaw("guides/index.html"),getRaw("sitemap.xml"),getRaw("guides/guide.css"),m.isNew?Promise.resolve(null):getRaw("guides/"+slug+".html")]).then(function(r){
+    var idx=r[0],sm=r[1],css=r[2],cur=r[3];
+    var item='<a class="item" href="'+slug+'.html"><span class="tag">'+esc(m.tag)+"</span><b>"+esc(m.title)+'</b><span class="d">'+esc(m.desc)+"</span></a>";
+    var re=new RegExp('<a class="item" href="'+slug.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'\\.html">[\\s\\S]*?<\\/a>');
+    if(re.test(idx))idx=idx.replace(re,function(){return item});
+    else{if(idx.indexOf('<div class="list">')<0)throw new Error("guides/index.html में सूची नहीं मिली");idx=idx.replace('<div class="list">',function(){return '<div class="list">'+item})}
+    var url=fullUrl(m),loc="<loc>"+url+"</loc>",ent="<url>"+loc+"<lastmod>"+m.date+"</lastmod><priority>0.8</priority></url>";
+    var sre=new RegExp("<url><loc>"+url.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"</loc>[\\s\\S]*?</url>");
+    if(sre.test(sm))sm=sm.replace(sre,function(){return ent});else sm=sm.replace("</urlset>",function(){return "  "+ent+"\n</urlset>"});
+    files.push({path:"guides/index.html",text:idx},{path:"sitemap.xml",text:sm});
+    if(css.indexOf(MARK)<0)files.push({path:"guides/guide.css",text:css.replace(/\s*$/,"\n")+"\n"+PORTAL_CSS});
+    var pm=JSON.parse(JSON.stringify(m));
+    pm.blocks.forEach(function(b){if(b.k==="img"&&b.data){files.push({path:"guides/img/"+b.name,b64:b.data.split(",")[1]})}});
+    var html=buildFile(pm,cur||null,{});
+    files.push({path:"guides/"+slug+".html",text:html});
+    L("2/6 branch की जानकारी…");
+    return gh(rp()+"/git/ref/heads/"+encodeURIComponent(S.cfg.branch));
+  }).then(function(ref){
+    out.head=ref.object.sha;return gh(rp()+"/git/commits/"+out.head);
+  }).then(function(c){
+    out.tree=c.tree.sha;L("3/6 "+files.length+" फ़ाइलें भेज रहे हैं…");
+    return Promise.all(files.map(function(f){return gh(rp()+"/git/blobs",{method:"POST",body:f.b64?{content:f.b64,encoding:"base64"}:{content:f.text,encoding:"utf-8"}}).then(function(b){return {path:f.path,mode:"100644",type:"blob",sha:b.sha}})}));
+  }).then(function(tree){
+    L("4/6 बदलाव जोड़ रहे हैं…");
+    return gh(rp()+"/git/trees",{method:"POST",body:{base_tree:out.tree,tree:tree}});
+  }).then(function(t){
+    L("5/6 commit बना रहे हैं…");
+    return gh(rp()+"/git/commits",{method:"POST",body:{message:message,tree:t.sha,parents:[out.head]}});
+  }).then(function(c){
+    L("6/6 Publish कर रहे हैं…");
+    return gh(rp()+"/git/refs/heads/"+encodeURIComponent(S.cfg.branch),{method:"PATCH",body:{sha:c.sha}});
+  }).then(function(){return fullUrl(m)});
+}
+
+/* ---------- settings ---------- */
+function openSet(){
+  $("#cOwner").value=S.cfg.owner;$("#cRepo").value=S.cfg.repo;$("#cBranch").value=S.cfg.branch;$("#cTok").value=S.cfg.token||"";$("#cStrict").checked=S.cfg.strict!==false;$("#cMsg").textContent="";$("#dSet").showModal();
+}
+function saveSet(){
+  S.cfg.owner=$("#cOwner").value.trim();S.cfg.repo=$("#cRepo").value.trim();S.cfg.branch=$("#cBranch").value.trim()||"main";S.cfg.token=$("#cTok").value.trim();S.cfg.strict=$("#cStrict").checked;saveCfg();
+  $("#cMsg").textContent="जाँच रहे हैं…";
+  gh(rp()).then(function(r){
+    var okp=r.permissions&&r.permissions.push;
+    $("#cMsg").textContent=okp?"✅ जुड़ गया। Publish की अनुमति है।":"⚠ Repo दिख रही है, पर लिखने की अनुमति नहीं। Token में Contents → Read and write दीजिए।";
+    $("#who").textContent=S.cfg.owner+"/"+S.cfg.repo;
+    return loadGuides().then(function(){renderList()});
+  }).catch(function(e){$("#cMsg").textContent="❌ "+e.message});
+}
+
+/* ---------- init ---------- */
+function init(){
+  loadCfg();
+  $("#who").textContent=S.cfg.token?S.cfg.owner+"/"+S.cfg.repo:"";
+  $("#bSet").onclick=openSet;$("#cClose").onclick=function(){$("#dSet").close()};$("#cSave").onclick=saveSet;
+  $("#cClear").onclick=function(){S.cfg.token="";$("#cTok").value="";saveCfg();$("#cMsg").textContent="Token हटा दिया।";$("#who").textContent=""};
+  $("#bNew").onclick=function(){if(!S.loaded){toast("पहले Setting में token डालकर सूची लोड कीजिए");return}newGuide()};
+  $("#bRef").onclick=function(){loadGuides().then(renderList).catch(function(e){$("#listMsg").textContent="❌ "+e.message})};
+  $("#q").oninput=renderList;
+  $$(".bn button").forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
+  initShot();
+  window.addEventListener("beforeunload",function(e){if(S.dirty){e.preventDefault();e.returnValue=""}});
+  if(S.cfg.token||true)loadGuides().then(renderList).catch(function(e){$("#listMsg").textContent=S.cfg.token?"❌ "+e.message:"पहले ⚙ Setting में GitHub token डालिए।"});
+  renderList();
+}
+window.UGG={parseGuide:parseGuide,buildFile:buildFile,buildArticle:buildArticle,runChecks:runChecks,plainText:plainText,mk2html:mk2html,genBlock:genBlock,state:S,overlap:overlap,hiDate:hiDate};
+init();
+})();
+</script>
+</body>
+</html>

@@ -73,3 +73,10 @@ footer a{margin:0 7px;color:var(--mu);text-decoration:none;line-height:2.2}foote
 .ug-study li a{display:block;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,.1);text-decoration:none;font-weight:600}
 .ug-study li a small{display:block;font-weight:400;opacity:.7;margin-top:2px}
 .ug-study .more{margin-top:10px;font-size:.9rem}
+
+/* ug-portal */
+.shot{margin:18px 0}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--bd);background:var(--card)}
+.shot figcaption{font-size:13.5px;color:var(--mu);margin-top:7px;text-align:center;line-height:1.5}
+.box.exp{border-color:#3a7bd5}
+.box.src{border-color:#2e9e6b}
