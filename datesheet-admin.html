@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Datesheet Admin – University Gyaan</title>
+<style>
+:root{--bg:#0b1226;--card:#121b38;--card2:#18244a;--bd:#26356a;--tx:#e9eefc;--mu:#9fb0dc;--acc:#f5b82e;--ok:#34c38f;--bad:#ff6b6b;--blue:#6c8cff}
+@media(prefers-color-scheme:light){:root{--bg:#f3f6fc;--card:#fff;--card2:#eef3fc;--bd:#d3dcf0;--tx:#10203f;--mu:#52618a;--acc:#9a5b00;--ok:#13805a;--bad:#c62828;--blue:#2f5bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif;padding-bottom:40px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--bd)}
+.top b{flex:1}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 0 14px}
+.card h2{margin:0 0 6px;font-size:17px}
+.btn{border:1px solid var(--bd);background:var(--card2);padding:9px 14px;border-radius:11px;cursor:pointer;font-weight:600;min-height:42px}
+.btn.p{background:linear-gradient(180deg,#ffd35c,#f5b82e);color:#1a1200;border-color:#b8841a}
+.btn.g{background:var(--ok);color:#00170f;border-color:var(--ok)}
+.btn.d{color:var(--bad)}
+.btn.s{padding:5px 10px;min-height:34px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+label.f{display:block;font-size:13.5px;color:var(--mu);margin:10px 0 4px;font-weight:600}
+input[type=text],input[type=url],input[type=search],input[type=password],select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;min-height:42px}
+textarea{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+.hint{font-size:12.5px;color:var(--mu);margin:4px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.g1{flex:1 1 160px}
+.hidden{display:none!important}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.li{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--bd);border-radius:12px;margin:0 0 8px;flex-wrap:wrap}
+.li .t{flex:1 1 200px;min-width:0}.li small{color:var(--mu)}
+.tw{overflow:auto;max-height:520px;border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--bd);padding:3px 4px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--card2);z-index:1}
+td input{min-height:34px;padding:4px 6px;font-size:13.5px;border-radius:7px}
+tr.err td{background:rgba(255,107,107,.12)}
+td.n{width:34px;color:var(--mu)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;margin:8px 0;background:var(--card)}
+.prog{font-size:14px;line-height:1.8;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--bd);padding:10px 16px;border-radius:12px;z-index:50}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card2);margin-right:6px}
+.fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.fl select,.fl input[type=search]{width:auto;min-width:130px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:99px;background:rgba(245,184,46,.18);color:var(--acc);margin:1px 3px 1px 0;white-space:nowrap}
+tr.off td{opacity:.45}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.stat span{background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:4px 10px;font-size:13.5px}
+.gp{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="top"><b>📅 Datesheet Admin</b><span class="hint" id="who"></span></div>
+<div class="wrap">
+
+<div class="card" id="cCfg">
+  <h2>0. GitHub से जुड़ाव</h2>
+  <p class="hint" id="cfgMsg"></p>
+  <div id="cfgForm" class="hidden">
+    <label class="f">GitHub Token (Contents: Read and write)</label><input type="password" id="tok" autocomplete="off">
+    <div class="row" style="margin-top:8px"><button class="btn p" id="tokSave" type="button">Save</button></div>
+    <p class="hint">यही token Guide Portal में भी चलता है। अगर वहाँ डाल चुके हैं तो यहाँ अपने आप आ जाएगा।</p>
+  </div>
+</div>
+
+<div class="card" id="cList">
+  <h2>पहले जोड़ी हुई datesheets</h2>
+  <div id="sets"><p class="hint">लोड हो रही हैं…</p></div>
+  <div class="row"><button class="btn p" id="bNew" type="button">＋ नई datesheet / Excel डालिए</button></div>
+</div>
+
+<div id="ed" class="hidden">
+<div class="card">
+  <h2>1. Excel डालिए</h2>
+  <p class="hint">एक ही फ़ाइल में कई university हों तो भी चलेगा। हर university की datesheet अलग बनेगी। फ़ाइल चुनिए (.xlsx, .csv) या Excel से table copy करके paste कीजिए।</p>
+  <textarea id="paste" placeholder="यहाँ paste कीजिए…"></textarea>
+  <div class="row" style="margin-top:8px">
+    <input type="file" id="file" accept=".xlsx,.csv,.tsv,.txt" class="hidden">
+    <button class="btn" id="bFile" type="button">📂 फ़ाइल चुनिए</button>
+    <button class="btn p" id="bParse" type="button">➡ पढ़िए</button>
+    <button class="btn s" id="bTpl" type="button">नमूने की CSV</button>
+  </div>
+  <p class="hint" id="pmsg"></p>
+</div>
+
+<div class="card hidden" id="cMap">
+  <h2>2. Column मिलाइए</h2>
+  <p class="hint">नाम से पहचाना है। गलत हो तो बदलिए। “University” column न हो तो Course के पहले शब्द (CCSU, MSU…) से पहचान लेंगे।</p>
+  <div class="row" id="mapRow"></div>
+  <label class="chk"><input type="checkbox" id="fill" checked><span><b>ख़ाली cell ऊपर वाले से भरें</b><br><small class="hint">Merged cells में तारीख़/समय बार-बार नहीं लिखे होते।</small></span></label>
+  <label class="chk"><input type="checkbox" id="tcase" checked><span><b>BLOCK LETTERS वाले विषय को सुंदर लिखावट में बदलें</b><br><small class="hint">INDIAN DEFENSE → Indian Defense</small></span></label>
+  <div class="row"><div class="g1"><label class="f">University (अगर पहचान न हो पाए)</label><input type="text" id="defU" placeholder="जैसे CCSU"></div></div>
+</div>
+
+<div class="card hidden" id="cSum">
+  <h2>3. क्या मिला</h2>
+  <div class="stat" id="stat"></div>
+  <p class="hint" id="sumHint"></p>
+  <div id="prog"></div>
+</div>
+
+<div class="card hidden" id="cPrev">
+  <h2>4. जाँचिए</h2>
+  <div class="fl">
+    <select id="fU"></select>
+    <label class="chk" style="margin:0"><input type="checkbox" id="fBad"><span>सिर्फ़ समस्या वाली</span></label>
+    <button class="btn s" id="bInc" type="button">दिखी हुई सब ✓</button>
+    <button class="btn s" id="bExc" type="button">दिखी हुई सब ✗</button>
+  </div>
+  <p class="hint" id="pinfo"></p>
+  <div class="tw"><table><thead><tr><th>✓</th><th>#</th><th>तारीख़</th><th>समय</th><th>Univ</th><th>Course</th><th>Branch</th><th>Sem</th><th>Code</th><th>विषय</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="row" style="margin-top:8px"><button class="btn s" id="pPrev" type="button">← पिछली</button><span class="hint" id="pno"></span><button class="btn s" id="pNext" type="button">अगली →</button></div>
+  <p class="hint">बिना ✓ वाली पंक्तियाँ publish नहीं होंगी। 🔴 = गड़बड़ (अक्सर PDF से Excel बनाते समय अक्षर बिगड़े)। जो पंक्ति ठीक कर सकें, यहीं ठीक करके ✓ लगाइए।</p>
+</div>
+
+<div class="card hidden" id="cPub">
+  <h2>5. हर University की datesheet</h2>
+  <div id="groups"></div>
+  <div id="issues"></div>
+  <div class="row"><button class="btn g" id="bPub" type="button" disabled>🚀 Publish करें</button></div>
+  <div class="card" style="margin-top:10px"><div class="prog" id="plog"></div></div>
+</div>
+</div>
+</div>
+
+<script>
+
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+function h(tag,a){var e=document.createElement(tag);a=a||{};for(var k in a){if(k==="class")e.className=a[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),a[k]);else if(k==="value")e.value=a[k];else if(a[k]===true)e.setAttribute(k,"");else if(a[k]!==false&&a[k]!=null)e.setAttribute(k,a[k])}
+  for(var i=2;i<arguments.length;i++)(function add(x){if(Array.isArray(x))return x.forEach(add);if(x==null||x===false)return;e.appendChild(x.nodeType?x:document.createTextNode(String(x)))})(arguments[i]);return e}
+function toast(t){var d=h("div",{class:"toast"},t);document.body.appendChild(d);setTimeout(function(){d.remove()},3000)}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function todayIso(){return new Date(Date.now()+19800000).toISOString().slice(0,10)}
+function p2(n){return (n<10?"0":"")+n}
+
+/* ---------- config / GitHub ---------- */
+var CFG={owner:"UniversityGyaan",repo:"UG-Website",branch:"main",token:""};
+try{var c0=JSON.parse(lsGet("ugg_cfg")||"{}");for(var k in c0)if(c0[k]!=null)CFG[k]=c0[k]}catch(e){}
+function gh(path,o){
+  o=o||{};var hd={"Accept":o.raw?"application/vnd.github.raw+json":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  if(CFG.token)hd.Authorization="Bearer "+CFG.token;if(o.body)hd["Content-Type"]="application/json";
+  return fetch("https://api.github.com"+path,{method:o.method||"GET",headers:hd,body:o.body?JSON.stringify(o.body):undefined}).then(function(r){
+    if(!r.ok)return r.text().then(function(t){var e=new Error(r.status+" "+t.slice(0,160));e.status=r.status;throw e});
+    return o.raw?r.text():r.json()});
+}
+function rp(){return "/repos/"+CFG.owner+"/"+CFG.repo}
+function getRaw(p){return gh(rp()+"/contents/"+p.split("/").map(encodeURIComponent).join("/")+"?ref="+encodeURIComponent(CFG.branch),{raw:true})}
+
+/* ---------- parsing helpers ---------- */
+function parseDelim(text,d){
+  var rows=[],row=[],cur="",q=false;
+  for(var i=0;i<text.length;i++){var ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+    else{if(ch==='"'&&cur==="")q=true;else if(ch===d){row.push(cur);cur=""}else if(ch==="\n"){row.push(cur);rows.push(row);row=[];cur=""}else if(ch==="\r"){}else cur+=ch}}
+  if(cur!==""||row.length){row.push(cur);rows.push(row)}
+  return rows.filter(function(r){return r.some(function(c){return String(c).trim()})});
+}
+function parseText(t){var tabs=(t.match(/\t/g)||[]).length,com=(t.match(/,/g)||[]).length,semi=(t.match(/;/g)||[]).length;return parseDelim(t,tabs>0?"\t":semi>com?";":",")}
+
+function u8dec(b){return new TextDecoder("utf-8").decode(b)}
+function readZip(buf){
+  var dv=new DataView(buf),e=buf.byteLength-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error("zip नहीं है");
+  var cnt=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true),files={};
+  for(var i=0;i<cnt;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    var method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+    files[u8dec(new Uint8Array(buf,p+46,nl))]={method:method,cs:cs,lho:lho};p+=46+nl+el+cl;
+  }
+  function get(name){
+    var f=files[name];if(!f)return Promise.resolve(null);
+    var lp=f.lho,n2=dv.getUint16(lp+26,true),e2=dv.getUint16(lp+28,true),st=lp+30+n2+e2,data=new Uint8Array(buf,st,f.cs);
+    if(f.method===0)return Promise.resolve(data);
+    var ds=new DecompressionStream("deflate-raw");
+    return new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer().then(function(b){return new Uint8Array(b)});
+  }
+  return {files:files,get:get};
+}
+function xml(b){return new DOMParser().parseFromString(u8dec(b),"application/xml")}
+function colIdx(ref){var m=/^([A-Z]+)/.exec(ref||"");if(!m)return 0;var n=0;for(var i=0;i<m[1].length;i++)n=n*26+m[1].charCodeAt(i)-64;return n-1}
+function readXlsx(buf){
+  var z=readZip(buf),ss=[];
+  return Promise.all([z.get("xl/sharedStrings.xml"),z.get("xl/workbook.xml"),z.get("xl/_rels/workbook.xml.rels")]).then(function(r){
+    if(r[0]){var d=xml(r[0]);Array.prototype.forEach.call(d.getElementsByTagName("si"),function(si){var t="";Array.prototype.forEach.call(si.getElementsByTagName("t"),function(x){t+=x.textContent});ss.push(t)})}
+    var path="xl/worksheets/sheet1.xml";
+    if(r[1]&&r[2]){
+      var wb=xml(r[1]),rel=xml(r[2]),sh=wb.getElementsByTagName("sheet")[0];
+      if(sh){var rid=sh.getAttribute("r:id")||sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
+        Array.prototype.forEach.call(rel.getElementsByTagName("Relationship"),function(x){if(x.getAttribute("Id")===rid){var t=x.getAttribute("Target");path=t.charAt(0)==="/"?t.slice(1):"xl/"+t.replace(/^\.\//,"")}})}
+    }
+    return z.get(path);
+  }).then(function(b){
+    if(!b)throw new Error("sheet नहीं मिली");
+    var d=xml(b),out=[];
+    Array.prototype.forEach.call(d.getElementsByTagName("row"),function(row){
+      var arr=[];
+      Array.prototype.forEach.call(row.getElementsByTagName("c"),function(c){
+        var i=colIdx(c.getAttribute("r")),t=c.getAttribute("t"),v=c.getElementsByTagName("v")[0],val="";
+        if(t==="s"&&v)val=ss[+v.textContent]||"";
+        else if(t==="inlineStr"){var is=c.getElementsByTagName("t");for(var j=0;j<is.length;j++)val+=is[j].textContent}
+        else if(v)val=v.textContent;
+        while(arr.length<i)arr.push("");arr[i]=val;
+      });
+      var ri=+row.getAttribute("r")-1;while(out.length<ri)out.push([]);out.push(arr);
+    });
+    return out.filter(function(r){return r.some(function(c){return String(c).trim()})});
+  });
+}
+
+/* ---------- value parsing ---------- */
+var HM={"जनवरी":1,"फरवरी":2,"फ़रवरी":2,"मार्च":3,"अप्रैल":4,"मई":5,"जून":6,"जुलाई":7,"अगस्त":8,"सितंबर":9,"सितम्बर":9,"अक्टूबर":10,"अक्तूबर":10,"नवंबर":11,"नवम्बर":11,"दिसंबर":12,"दिसम्बर":12};
+var EM={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+function validDate(y,m,d){if(m<1||m>12||d<1||d>31)return "";var t=new Date(Date.UTC(y,m-1,d));return t.getUTCMonth()===m-1&&t.getUTCDate()===d?y+"-"+p2(m)+"-"+p2(d):""}
+function parseDate(s){
+  s=String(s==null?"":s).trim();if(!s)return "";var m;
+  if(/^\d{5}(\.\d+)?$/.test(s)){var n=+s;if(n>30000&&n<80000){return new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000).toISOString().slice(0,10)}}
+  if((m=/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(s)))return validDate(+m[1],+m[2],+m[3]);
+  if((m=/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/.exec(s))){var y=+m[3];if(y<100)y+=2000;return validDate(y,+m[2],+m[1])}
+  var t=s.replace(/(\d)(st|nd|rd|th)\b/gi,"$1").replace(/[,]/g," ");
+  if((m=/(\d{1,2})\s*([A-Za-z\u0900-\u097F]+)\s*(\d{4})/.exec(t))){var mo=EM[m[2].slice(0,4).toLowerCase()]||EM[m[2].slice(0,3).toLowerCase()]||HM[m[2]];if(mo)return validDate(+m[3],mo,+m[1])}
+  if((m=/([A-Za-z]+)\s*(\d{1,2})\s*(\d{4})/.exec(t))){var mo2=EM[m[1].slice(0,4).toLowerCase()]||EM[m[1].slice(0,3).toLowerCase()];if(mo2)return validDate(+m[3],mo2,+m[2])}
+  return "";
+}
+var ORD={"प्रथम":"1","द्वितीय":"2","तृतीय":"3","चतुर्थ":"4","पंचम":"5","षष्ठ":"6","सप्तम":"7","अष्टम":"8"};
+var ROM={i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8};
+function normSem(s){
+  s=String(s||"").trim();if(!s)return "";var low=s.toLowerCase().replace(/[.\-]/g," ").replace(/\s+/g," ").trim();
+  var yr=/year|yr|वर्ष/.test(low),n=null,m;
+  for(var k in ORD)if(s.indexOf(k)>=0){n=ORD[k];break}
+  if(!n&&(m=/\d+/.exec(low)))n=m[0];
+  if(!n&&(m=/\b(first|second|third|fourth|fifth|sixth|seventh|eighth)\b/.exec(low)))n=String(["first","second","third","fourth","fifth","sixth","seventh","eighth"].indexOf(m[1])+1);
+  if(!n&&(m=/\b(viii|vii|vi|iv|iii|ii|i|v)\b/.exec(low)))n=String(ROM[m[1]]);
+  if(!n)return s;
+  return yr?"Year "+n:n;
+}
+function cleanTxt(s){return String(s==null?"":s).replace(/\s+/g," ").trim()}
+
+/* ---------- cleanup logic ---------- */
+var PROG=[
+ [/^b\.?\s?a\.?\s*[-\/]?\s*ll\.?\s?b\.?/i,"B.A. LL.B."],
+ [/^b\.?\s?com\.?\s*[-\/]?\s*ll\.?\s?b\.?/i,"B.Com. LL.B."],
+ [/^b\.?\s?b\.?\s?a\.?\s*[-\/]?\s*ll\.?\s?b\.?/i,"BBA LL.B."],
+ [/^ll\.?\s?m\.?(?![a-z])/i,"LL.M."],[/^ll\.?\s?b\.?(?![a-z])/i,"LL.B."],
+ [/^b\.?\s?voc\.?/i,"B.Voc."],[/^b\.?\s?p\.?\s?ed\.?/i,"B.P.Ed."],[/^b\.?\s?ed\.?/i,"B.Ed."],[/^b\.?\s?j\.?\s?m\.?\s?c\.?/i,"BJMC"],
+ [/^b\.?\s?b\.?\s?a\.?(?![a-z])/i,"BBA"],[/^b\.?\s?c\.?\s?a\.?(?![a-z])/i,"BCA"],
+ [/^b\.?\s?sc\.?/i,"B.Sc."],[/^b\.?\s?com\.?/i,"B.Com."],[/^b\.?\s?a\.?(?![a-z])/i,"B.A."],
+ [/^m\.?\s?p\.?\s?ed\.?/i,"M.P.Ed."],[/^m\.?\s?ed\.?/i,"M.Ed."],[/^m\.?\s?b\.?\s?a\.?(?![a-z])/i,"MBA"],[/^m\.?\s?c\.?\s?a\.?(?![a-z])/i,"MCA"],
+ [/^m\.?\s?sc\.?/i,"M.Sc."],[/^m\.?\s?com\.?/i,"M.Com."],[/^m\.?\s?a\.?(?![a-z])/i,"M.A."],
+ [/^pg\s*[-\/]?\s*nep/i,"PG-NEP"],[/^ug\s*[-\/]?\s*nep/i,"UG-NEP"],[/^ag\.?(?![a-z])/i,"Agriculture"]
+];
+var ROMAN={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8};
+function semFromText(s){
+  var m;
+  if((m=/\b(\d{1,2})\s*(?:st|nd|rd|th)?\s*sem(?:ester)?\b/i.exec(s)))return {n:m[1],re:m[0]};
+  if((m=/\bsem(?:ester)?\s*[-:]?\s*(\d{1,2}|ist|viii|vii|vi|iv|iii|ii|i|v)(?:st|nd|rd|th)?\b/i.exec(s))){var v=m[1].toUpperCase();return {n:v==="IST"?"1":/^\d/.test(v)?v:String(ROMAN[v]||""),re:m[0]}}
+  if((m=/(?:^|\s)(\d)(?:st|nd|rd|th)(?=\s|$)/i.exec(s)))return {n:m[1],re:m[0]};
+  if((m=/(?:^|\s)(VIII|VII|VI|IV|III|II|I|V|IST)(?=\s|$|\))/.exec(s)))return {n:m[1]==="IST"?"1":String(ROMAN[m[1]]),re:m[0]};
+  return null;
+}
+function splitCourse(raw,uni){
+  var s=String(raw||"").replace(/\s+/g," ").trim();
+  if(uni&&s.toLowerCase().indexOf(uni.toLowerCase()+" ")===0)s=s.slice(uni.length).trim();
+  else if(uni&&s.toLowerCase()===uni.toLowerCase())s="";
+  var sm=semFromText(s),sem="";
+  if(sm){sem=sm.n;s=s.replace(sm.re," ").replace(/\s+/g," ").trim()}
+  var p="",g=s;
+  for(var i=0;i<PROG.length;i++){var m=PROG[i][0].exec(s);if(m){p=PROG[i][1];g=s.slice(m[0].length);break}}
+  g=g.replace(/^[\s\-\/:,&]+|[\s\-\/:,]+$/g,"").replace(/\(\s*\)/g,"").replace(/\s+/g," ").trim();
+  return {p:p,g:g,s:sem};
+}
+var SMALLW={and:1,of:1,the:1,in:1,to:1,for:1,on:1,a:1,an:1,or:1,with:1,by:1,at:1};
+function titleCase(s){
+  if(/[\u0900-\u097F]/.test(s))return s;
+  var letters=s.replace(/[^A-Za-z]/g,"");if(letters.length<4)return s;
+  if(letters.replace(/[^A-Z]/g,"").length/letters.length<0.7)return s;
+  return s.toLowerCase().replace(/[a-z][a-z']*/g,function(w,i){
+    if(SMALLW[w]&&i>0)return w;
+    if(/^(ict|it|ii|iii|iv|vi|vii|viii|ix|cad|gis|dbms|html|css|c\+\+)$/.test(w))return w.toUpperCase();
+    return w.charAt(0).toUpperCase()+w.slice(1);
+  });
+}
+function legacyTok(t){return /[a-z][;'"\[\]\\~`Ø]/.test(t)&&/[a-z]{2}/.test(t)||/^[a-z]{1,5}[A-Z][a-z]{0,4}$/.test(t)||/[a-z]{2,}[A-Z][a-z]?[;'"]/.test(t)}
+function legacyFont(s){if(/[\u0900-\u097F]/.test(s))return false;return String(s).split(/\s+/).some(legacyTok)}
+function bleed(s){
+  return /\b(SEM|SEMESTER)\b/i.test(s)||/\b\d{5,7}\b/.test(s)||/\b(B\.?\s?A|B\.?\s?SC|M\.?\s?SC|M\.?\s?A|B\.?\s?COM|B\.?\s?B\.?\s?A|B\.?\s?C\.?\s?A)\.?\s*(\d(ST|ND|RD|TH)\b|I{1,3}\b|GROUP)/i.test(s)||/\(\s*(20\d\d|NEP|NEW|OLD)[^)]*$/i.test(s)||/^\s*\d\s*-\s/.test(s);
+}
+function repeatedPhrase(s){var w=s.toLowerCase().split(/\s+/);for(var i=0;i+2<=w.length;i++)for(var j=i+2;j+2<=w.length;j++)if(w[i]===w[j]&&w[i+1]===w[j+1]&&w[i].length>2)return true;return false}
+function fixTime(t){
+  t=String(t||"").trim();if(!t)return "";
+  var m=t.replace(/\s+/g," ").match(/(\d{1,2})[:.](\d{2})\s*([AaPp])\.?\s*[Mm]\.?\s*[-–to]+\s*(\d{1,2})[:.](\d{2})\s*([AaPp])\.?\s*[Mm]\.?/);
+  if(!m)return t;
+  function f(hh,mi,ap){return (hh.length<2?"0":"")+hh+":"+mi+" "+ap.toUpperCase()+"M"}
+  return f(m[1],m[2],m[3])+" - "+f(m[4],m[5],m[6]);
+}
+var TIMEOK=/^\d\d:\d\d [AP]M - \d\d:\d\d [AP]M$/;
+/* ---------- state ---------- */
+var A={raw:[],hdr:0,map:{d:-1,t:-1,u:-1,c:-1,s:-1,k:-1,n:-1},rows:[],editId:null,editUni:"",pg:0,G:{}};
+var FIELDS=[["d","तारीख़"],["t","समय / Shift"],["u","University"],["c","Course"],["s","Semester"],["k","Paper Code"],["n","विषय"]];
+var HDR={
+  k:/code|कोड|paper\s*no|पेपर\s*संख्या|पेपर\s*नं/i,
+  d:/date|तारीख|दिनांक|तिथि/i,
+  t:/time|shift|समय|पाली|पारी/i,
+  u:/univ|विश्वविद्यालय|विवि/i,
+  c:/course|programme|program|class|कक्षा|पाठ्यक्रम|कोर्स/i,
+  s:/sem|year|वर्ष|सेमेस्टर|भाग|part/i,
+  n:/subject|विषय|paper|पेपर|name|नाम|title/i
+};
+var PAGE=100;
+function detectHeader(raw){
+  var best=0,bestScore=-1;
+  for(var i=0;i<Math.min(raw.length,15);i++){var sc=0;raw[i].forEach(function(c){var x=String(c);if(HDR.d.test(x)||HDR.n.test(x)||HDR.c.test(x)||HDR.s.test(x)||HDR.k.test(x)||HDR.t.test(x))sc++});if(sc>bestScore){bestScore=sc;best=i}}
+  return bestScore>=2?best:0;
+}
+function detectMap(hdrRow){
+  var map={d:-1,t:-1,u:-1,c:-1,s:-1,k:-1,n:-1},used={};
+  ["u","k","d","t","c","s","n"].forEach(function(f){
+    for(var i=0;i<hdrRow.length;i++){if(used[i])continue;var x=String(hdrRow[i]);
+      if(f==="n"&&(HDR.k.test(x)||HDR.u.test(x)))continue;
+      if(f==="c"&&HDR.u.test(x))continue;
+      if(f==="s"&&/semester|sem\b|year|वर्ष|सेमेस्टर/i.test(x)===false&&!HDR.s.test(x))continue;
+      if(HDR[f].test(x)){map[f]=i;used[i]=1;break}}
+  });
+  return map;
+}
+
+/* ---------- build rows ---------- */
+function slug(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function flag(r){
+  var f=[],err=[];
+  if(!/^\d{4}-\d\d-\d\d$/.test(r.d||""))err.push("तारीख़ समझ नहीं आई");
+  if(!cleanTxt(r.n)&&!cleanTxt(r.k))err.push("विषय और Code दोनों खाली");
+  if(!cleanTxt(r.u))err.push("University खाली");
+  var n=r.n||"";
+  if(legacyFont(n)||bleed(n)||legacyFont(r.rc||"")||/\d{5}/.test(r.rc||"")||String(r.rc||"").length>70)f.push("bad");
+  if(n&&repeatedPhrase(n))f.push("rep");
+  if(r.t&&!TIMEOK.test(r.t))f.push("time");
+  if(!r.c)f.push("noprog");
+  if(!r.s)f.push("nosem");
+  if(!n&&r.k)f.push("nosub");
+  r.fl=f;r.er=err;
+}
+var FLAGTXT={bad:"🔴 अक्षर बिगड़े / दूसरी पंक्ति का टुकड़ा",rep:"🟡 शब्द दोहराए",time:"🟡 समय अजीब",noprog:"🟡 Programme नहीं पहचाना (“अन्य” में जाएगा)",nosem:"🟡 Semester नहीं",nosub:"🟡 विषय का नाम खाली"};
+function detectUnis(){
+  var cnt={},total=0,ci=A.map.c;if(ci<0)return [];
+  for(var i=A.hdr+1;i<A.raw.length;i++){var v=cleanTxt(A.raw[i][ci]);if(!v)continue;total++;var m=/^([A-Z]{2,8})\s/.exec(v);if(m)cnt[m[1]]=(cnt[m[1]]||0)+1}
+  return Object.keys(cnt).filter(function(k){return cnt[k]>=5&&cnt[k]>=total*0.03});
+}
+function buildRows(){
+  var fill=$("#fill").checked,tc=$("#tcase").checked,defU=cleanTxt($("#defU").value),unis=A.map.u<0?detectUnis():[],last={},out=[];
+  for(var i=A.hdr+1;i<A.raw.length;i++){
+    var r=A.raw[i],o={};
+    FIELDS.forEach(function(f){var k=f[0],ix=A.map[k],v=ix>=0?cleanTxt(r[ix]):"";
+      if(fill&&(k==="d"||k==="t"||k==="c"||k==="s"||k==="u")&&ix>=0){if(v)last[k]=v;else v=last[k]||""}
+      o[k]=v});
+    if(!o.n&&!o.k)continue;
+    o.d=parseDate(o.d)||o.d;
+    o.rc=o.c;
+    var u=o.u;
+    if(!u){var m=/^([A-Z]{2,8})(\s|$)/.exec(o.c);if(m&&unis.indexOf(m[1])>=0)u=m[1]}
+    if(!u)u=defU;
+    o.u=u;
+    var x=splitCourse(o.c,u);
+    o.c=x.p;o.g=(x.g.toLowerCase()===x.p.toLowerCase()?"":x.g);
+    o.s=o.s?normSem(o.s):x.s;
+    o.t=fixTime(o.t);
+    if(tc)o.n=titleCase(o.n);
+    o.src=i+1;
+    flag(o);
+    o.inc=!o.er.length&&o.fl.indexOf("bad")<0;
+    out.push(o);
+  }
+  A.rows=out;
+}
+
+/* ---------- render ---------- */
+function unisList(){var c={};A.rows.forEach(function(r){var u=r.u||"(खाली)";c[u]=(c[u]||0)+1});return Object.keys(c).sort().map(function(u){return [u,c[u]]})}
+function renderMap(){
+  var row=$("#mapRow");row.innerHTML="";var hdr=A.raw[A.hdr]||[];
+  FIELDS.forEach(function(f){
+    var s=h("select",{onchange:function(){A.map[f[0]]=+s.value;refresh()}},h("option",{value:"-1"},"— नहीं है —"),hdr.map(function(c,i){return h("option",{value:i},(i+1)+": "+(cleanTxt(c)||"(खाली)"))}));
+    s.value=String(A.map[f[0]]);row.appendChild(h("div",{class:"g1"},h("label",{class:"f"},f[1]+(f[0]==="d"||f[0]==="n"?" *":"")),s));
+  });
+}
+function renderSum(){
+  var st=$("#stat");st.innerHTML="";
+  var inc=A.rows.filter(function(r){return r.inc}).length,bad=A.rows.filter(function(r){return r.fl.indexOf("bad")>=0}).length;
+  var err=A.rows.filter(function(r){return r.er.length}).length;
+  st.appendChild(h("span",{},A.rows.length+" पंक्तियाँ"));
+  unisList().forEach(function(u){st.appendChild(h("span",{},u[0]+": "+u[1]))});
+  st.appendChild(h("span",{},"✓ जाएँगी: "+inc));
+  if(bad)st.appendChild(h("span",{class:"bad"},"🔴 बिगड़ी: "+bad));
+  if(err)st.appendChild(h("span",{class:"bad"},"गलती: "+err));
+  var ds=A.rows.map(function(r){return r.d}).filter(function(d){return /^\d{4}/.test(d)}).sort();
+  $("#sumHint").textContent=(ds.length?"तारीख़ें: "+ds[0]+" से "+ds[ds.length-1]+". ":"")+(bad?"🔴 वाली पंक्तियाँ अपने आप बाहर रखी गई हैं। ये अक्सर PDF से Excel बनाते समय बिगड़ी होती हैं (हिंदी के पुराने font या दो पंक्तियाँ मिल जाना)। इन्हें official PDF देखकर ठीक करना ही सही रहेगा।":"");
+  var box=$("#prog");box.innerHTML="";
+  var pc={};A.rows.forEach(function(r){var k=(r.u||"")+"\u0001"+(r.c||"");pc[k]=(pc[k]||0)+1});
+  var keys=Object.keys(pc).sort();
+  if(keys.length){box.appendChild(h("label",{class:"f"},"Programme के नाम (बदलने पर उसी university की सब पंक्तियाँ बदलेंगी)"));
+    keys.forEach(function(k){var p=k.split("\u0001"),u=p[0],c=p[1];
+      var inp=h("input",{type:"text",value:c,placeholder:"(पहचाना नहीं → अन्य)"});
+      inp.onchange=function(){var nv=cleanTxt(inp.value);A.rows.forEach(function(r){if((r.u||"")===u&&(r.c||"")===c){r.c=nv;flag(r)}});refresh(true)};
+      box.appendChild(h("div",{class:"row",style:"margin:0 0 6px"},h("b",{style:"min-width:64px"},u||"?"),h("div",{class:"g1"},inp),h("span",{class:"hint"},pc[k]+" पंक्ति")));
+    });
+  }
+}
+function visRows(){
+  var u=$("#fU").value,bad=$("#fBad").checked;
+  return A.rows.filter(function(r){if(u&&(r.u||"(खाली)")!==u)return false;if(bad&&!r.er.length&&!r.fl.some(function(x){return x==="bad"||x==="rep"||x==="time"}))return false;return true});
+}
+function renderPrev(){
+  var fu=$("#fU"),cur=fu.value;fu.innerHTML="";fu.appendChild(h("option",{value:""},"सभी university"));
+  unisList().forEach(function(u){fu.appendChild(h("option",{value:u[0]},u[0]+" ("+u[1]+")"))});fu.value=cur;
+  var v=visRows(),pages=Math.max(1,Math.ceil(v.length/PAGE));if(A.pg>=pages)A.pg=pages-1;
+  var tb=$("#tb");tb.innerHTML="";
+  v.slice(A.pg*PAGE,A.pg*PAGE+PAGE).forEach(function(r){
+    var i=A.rows.indexOf(r),cls=r.er.length?"err":r.inc?"":"off",tr=h("tr",{class:cls});
+    function cell(f,w){var inp=h("input",{type:"text",value:r[f]||"",style:"min-width:"+w+"px"});inp.onchange=function(){r[f]=cleanTxt(inp.value);if(f==="n"||f==="c"||f==="g")r.rc="";if(f==="d")r.d=parseDate(r.d)||r.d;flag(r);if(f==="n"||f==="d"||f==="u"){}renderTop();renderGroups()};return h("td",{},inp)}
+    var cb=h("input",{type:"checkbox"});cb.checked=!!r.inc;cb.onchange=function(){r.inc=cb.checked;renderTop();renderGroups()};
+    tr.appendChild(h("td",{},cb));tr.appendChild(h("td",{class:"n"},r.src||i+1));
+    tr.appendChild(cell("d",100));tr.appendChild(cell("t",130));tr.appendChild(cell("u",56));tr.appendChild(cell("c",64));tr.appendChild(cell("g",110));tr.appendChild(cell("s",36));tr.appendChild(cell("k",74));tr.appendChild(cell("n",240));
+    var msgs=r.er.map(function(e){return "🔴 "+e}).concat(r.fl.map(function(x){return FLAGTXT[x]}));
+    tr.appendChild(h("td",{},h("button",{class:"btn s d",type:"button",onclick:function(){A.rows.splice(A.rows.indexOf(r),1);refresh(true)}},"✖"),msgs.length?h("div",{class:"hint"},msgs.map(function(m){return h("div",{},m)})):null));
+    tb.appendChild(tr);
+  });
+  $("#pinfo").textContent=v.length+" पंक्तियाँ दिख रही हैं";
+  $("#pno").textContent=" पन्ना "+(A.pg+1)+" / "+pages+" ";
+  $("#pPrev").disabled=A.pg<=0;$("#pNext").disabled=A.pg>=pages-1;
+}
+function renderTop(){renderSumOnly();renderIssues()}
+function renderSumOnly(){var keep=$("#prog").innerHTML;var st=$("#stat");var inc=A.rows.filter(function(r){return r.inc}).length;var sp=st.children;for(var i=0;i<sp.length;i++)if(/^✓ जाएँगी/.test(sp[i].textContent))sp[i].textContent="✓ जाएँगी: "+inc}
+
+/* ---------- groups (one datesheet per university) ---------- */
+function incRows(){return A.rows.filter(function(r){return r.inc&&!r.er.length})}
+function groupUnis(){var c={};incRows().forEach(function(r){c[r.u]=(c[r.u]||0)+1});return Object.keys(c).sort().map(function(u){return [u,c[u]]})}
+function monLabel(rows){
+  var ds=rows.map(function(r){return r.d}).filter(function(d){return /^\d{4}-\d\d/.test(d)}).sort();
+  var d=ds.length?ds[0]:todayIso(),M=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+  return {txt:M[+d.slice(5,7)-1]+" "+d.slice(0,4),ym:d.slice(0,7)};
+}
+function groupFor(u,rows){
+  var g=A.G[u];if(g)return g;
+  var ex=null,lu=u.toLowerCase();
+  if(A.editId&&A.editUni.toLowerCase()===lu)ex=IDX.sets.filter(function(x){return x.id===A.editId})[0]||null;
+  if(!ex)ex=IDX.sets.filter(function(x){return String(x.uni||"").toLowerCase()===lu})[0]||null;
+  var ml=monLabel(rows);
+  g=A.G[u]={title:ex?ex.title:u+" परीक्षा datesheet "+ml.txt,id:ex?ex.id:(slug(u)||"ds")+"-"+ml.ym+"-"+Math.random().toString(36).slice(2,4),src:"",note:"",ok:false,over:!!ex,loaded:false};
+  if(ex)getRaw("datesheets/"+ex.id+".json").then(function(t){try{var j=JSON.parse(t);g.src=j.source||"";g.note=j.note||"";g.loaded=true;renderGroups()}catch(e){}}).catch(function(){});
+  return g;
+}
+function renderGroups(){
+  var box=$("#groups"),ae=document.activeElement,keepId=ae&&ae.dataset&&ae.dataset.gk;
+  if(keepId&&ae.tagName==="INPUT"&&ae.type==="text"){/* typing: don't rebuild */ renderIssues();return}
+  box.innerHTML="";
+  groupUnis().forEach(function(x){
+    var u=x[0],rows=incRows().filter(function(r){return r.u===u}),g=groupFor(u,rows),ds=rows.map(function(r){return r.d}).sort();
+    function inp(label,key,ph,type){var i=h("input",{type:type||"text",value:g[key],placeholder:ph||"","data-gk":u+key});i.oninput=function(){g[key]=i.value;renderIssues()};return [h("label",{class:"f"},label),i]}
+    var ok=h("input",{type:"checkbox"});ok.checked=g.ok;ok.onchange=function(){g.ok=ok.checked;renderIssues()};
+    box.appendChild(h("div",{class:"gp"},
+      h("b",{},u+" — "+x[1]+" paper · "+ds[0]+" से "+ds[ds.length-1]),
+      g.over?h("div",{class:"hint bad"},"⚠ इस university की पुरानी datesheet ("+g.id+") इसी से बदल जाएगी।"):null,
+      inp("नाम (students को यही दिखेगा)","title"),inp("Official datesheet का link (https://…)","src","https://…",null),inp("नोट (वैकल्पिक)","note"),inp("ID","id"),
+      h("label",{class:"chk"},ok,h("span",{},"मैंने "+u+" की इस सूची को official datesheet से मिला लिया है।"))));
+  });
+  renderIssues();
+}
+function renderIssues(){
+  var box=$("#issues");box.innerHTML="";var ok=true;
+  function add(good,msg,must){if(!good&&must)ok=false;box.appendChild(h("div",{class:"chk"},good?"✅":must?"🔴":"🟡",h("span",{},msg)))}
+  var gu=groupUnis();
+  add(gu.length>0,"कम से कम एक पंक्ति ✓ हो",true);
+  var errInc=A.rows.filter(function(r){return r.inc&&r.er.length}).length;
+  add(!errInc,"✓ वाली सब पंक्तियों की गलतियाँ ठीक हों"+(errInc?" ("+errInc+" बाकी)":""),true);
+  gu.forEach(function(x){var u=x[0],g=A.G[u];if(!g)return;
+    add(cleanTxt(g.title).length>=8,u+": नाम कम से कम 8 अक्षर",true);
+    add(/^https:\/\/\S+$/.test(cleanTxt(g.src)),u+": Official datesheet का https link",true);
+    add(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(cleanTxt(g.id)),u+": ID सही (छोटे अंग्रेज़ी अक्षर, अंक, -)",true);
+    add(g.ok,u+": official datesheet से मिलान की पुष्टि",true);
+  });
+  var ids=gu.map(function(x){return A.G[x[0]]&&cleanTxt(A.G[x[0]].id)});add(ids.every(function(v,i){return ids.indexOf(v)===i}),"हर university की ID अलग हो",true);
+  var dup={},dn=0;incRows().forEach(function(r){var k=[r.u,r.d,r.c,r.g,r.s,r.k,r.n].join("|");if(dup[k])dn++;dup[k]=1});
+  add(!dn,dn?dn+" पंक्तियाँ बिल्कुल दोहराई हुई हैं (ठीक है तो आगे बढ़िए)":"कोई पंक्ति दोहराई हुई नहीं",false);
+  var today=todayIso(),past=incRows().filter(function(r){return r.d<today}).length;
+  add(!past,past?past+" पंक्तियों की तारीख़ बीत चुकी है। ठीक है, students को ये डिफ़ॉल्ट रूप से नहीं दिखेंगी।":"सब तारीख़ें आगे की हैं",false);
+  var noP=incRows().filter(function(r){return !r.c}).length;
+  add(!noP,noP?noP+" पंक्तियों में Programme नहीं है, वे “अन्य” में दिखेंगी":"सब में Programme है",false);
+  A._ok=ok;updPub();
+}
+function updPub(){$("#bPub").disabled=!(A._ok&&CFG.token)}
+function refresh(keepMap){
+  if(!keepMap)buildRows();
+  var has=A.rows.length>0;
+  ["cSum","cPrev","cPub"].forEach(function(i){$("#"+i).classList.toggle("hidden",!has)});
+  renderSum();renderPrev();renderGroups();
+}
+
+/* ---------- input flow ---------- */
+function loadRaw(raw){
+  if(!raw||raw.length<2){$("#pmsg").textContent="❌ कम से कम header और एक पंक्ति चाहिए।";return}
+  A.raw=raw;A.hdr=detectHeader(raw);A.map=detectMap(raw[A.hdr]);A.G={};A.editId=null;A.pg=0;
+  $("#cMap").classList.remove("hidden");renderMap();buildRows();
+  $("#pmsg").textContent="✅ "+(raw.length-A.hdr-1)+" पंक्तियाँ मिलीं।";
+  refresh(true);
+}
+function doParse(){
+  var t=$("#paste").value;if(!t.trim()){$("#pmsg").textContent="पहले कुछ paste कीजिए।";return}
+  loadRaw(parseText(t));
+}
+function doFile(f){
+  if(!f)return;$("#pmsg").textContent="फ़ाइल पढ़ रहे हैं…";
+  if(/\.xlsx$/i.test(f.name)){
+    f.arrayBuffer().then(readXlsx).then(loadRaw).catch(function(e){$("#pmsg").textContent="❌ xlsx नहीं पढ़ पाए ("+e.message+"). Excel में Save As → CSV करके दोबारा चुनिए।"});
+  }else f.text().then(function(t){t=t.replace(/^\ufeff/,"");loadRaw(parseText(t))});
+}
+function dlTpl(){
+  var csv="\ufeffDate,Time,University,Course,Semester,Paper Code,Subject\r\n";
+  var a=h("a",{href:URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),download:"datesheet-template.csv"});document.body.appendChild(a);a.click();a.remove();
+}
+
+/* ---------- sets list ---------- */
+var IDX={sets:[]};
+function loadIndex(){
+  return getRaw("datesheets/index.json").then(function(t){try{IDX=JSON.parse(t)}catch(e){IDX={sets:[]}}if(!IDX.sets)IDX.sets=[]}).catch(function(e){if(e.status===404)IDX={sets:[]};else throw e});
+}
+function renderSets(){
+  var box=$("#sets");box.innerHTML="";
+  if(!IDX.sets.length){box.appendChild(h("p",{class:"hint"},"अभी कोई datesheet नहीं जोड़ी गई।"));return}
+  IDX.sets.slice().sort(function(a,b){return String(b.updated||"").localeCompare(String(a.updated||""))}).forEach(function(s){
+    box.appendChild(h("div",{class:"li"},h("div",{class:"t"},h("b",{},s.title||s.id),h("br"),h("small",{},(s.uni||"")+" · "+(s.count||0)+" paper · अपडेट "+(s.updated||"")+(s.hide?" · 🙈 छुपी हुई":""))),
+      h("button",{class:"btn s",type:"button",onclick:function(){editSet(s.id)}},"✏ बदलिए"),
+      h("button",{class:"btn s",type:"button",onclick:function(){toggleHide(s.id)}},s.hide?"👁 दिखाइए":"🙈 छुपाइए"),
+      h("button",{class:"btn s d",type:"button",onclick:function(){delSet(s.id)}},"🗑")));
+  });
+}
+function newSet(){
+  A.editId=null;A.editUni="";A.raw=[];A.rows=[];A.G={};$("#ed").classList.remove("hidden");
+  ["paste","defU"].forEach(function(i){$("#"+i).value=""});
+  ["cMap","cSum","cPrev","cPub"].forEach(function(i){$("#"+i).classList.add("hidden")});$("#pmsg").textContent="";$("#plog").textContent="";
+  window.scrollTo(0,$("#ed").offsetTop-60);
+}
+function editSet(id){
+  getRaw("datesheets/"+id+".json").then(function(t){
+    var j=JSON.parse(t),meta=IDX.sets.filter(function(x){return x.id===id})[0]||{};
+    newSet();A.editId=id;A.editUni=j.uni||meta.uni||"";
+    A.rows=(j.rows||[]).map(function(r,i){var o={d:r.d,t:r.t||"",u:A.editUni,rc:"",c:r.c||"",g:r.g||"",s:r.s||"",k:r.k||"",n:r.n||"",src:i+1};flag(o);o.inc=!o.er.length;return o});
+    A.G[A.editUni]={title:j.title||"",id:id,src:j.source||"",note:j.note||"",ok:false,over:true,loaded:true};
+    $("#pmsg").textContent="पुरानी datesheet खुली है ("+A.rows.length+" पंक्तियाँ)। नीचे सीधे बदलिए, या नई Excel डालकर पूरी बदल दीजिए।";
+    refresh(true);
+  }).catch(function(e){toast("खुल नहीं पाई: "+e.message)});
+}
+function commit(files,msg,log){
+  var L=function(t){if(log)log.textContent+=(log.textContent?"\n":"")+t},head,tree;
+  L("1/5 branch देख रहे हैं…");
+  return gh(rp()+"/git/ref/heads/"+encodeURIComponent(CFG.branch)).then(function(r){head=r.object.sha;return gh(rp()+"/git/commits/"+head)}).then(function(c){
+    tree=c.tree.sha;L("2/5 फ़ाइलें भेज रहे हैं…");
+    return Promise.all(files.map(function(f){
+      if(f.del)return Promise.resolve({path:f.path,mode:"100644",type:"blob",sha:null});
+      return gh(rp()+"/git/blobs",{method:"POST",body:{content:f.text,encoding:"utf-8"}}).then(function(b){return {path:f.path,mode:"100644",type:"blob",sha:b.sha}})}));
+  }).then(function(t){L("3/5 बदलाव जोड़ रहे हैं…");return gh(rp()+"/git/trees",{method:"POST",body:{base_tree:tree,tree:t}})}).then(function(t){
+    L("4/5 commit बना रहे हैं…");return gh(rp()+"/git/commits",{method:"POST",body:{message:msg,tree:t.sha,parents:[head]}});
+  }).then(function(c){L("5/5 publish…");return gh(rp()+"/git/refs/heads/"+encodeURIComponent(CFG.branch),{method:"PATCH",body:{sha:c.sha}})});
+}
+function toggleHide(id){
+  var s=IDX.sets.filter(function(x){return x.id===id})[0];if(!s)return;s.hide=!s.hide;
+  commit([{path:"datesheets/index.json",text:JSON.stringify(IDX,null,1)}],(s.hide?"Datesheet छुपाई: ":"Datesheet दिखाई: ")+id).then(function(){toast("हो गया");renderSets()}).catch(function(e){s.hide=!s.hide;toast("❌ "+e.message)});
+}
+function delSet(id){
+  if(!confirm("यह datesheet हमेशा के लिए हटाएँ?"))return;
+  var old=IDX.sets.slice();IDX.sets=IDX.sets.filter(function(x){return x.id!==id});
+  commit([{path:"datesheets/index.json",text:JSON.stringify(IDX,null,1)},{path:"datesheets/"+id+".json",del:true}],"Datesheet हटाई: "+id).then(function(){toast("हटा दी");renderSets()}).catch(function(e){IDX.sets=old;toast("❌ "+e.message)});
+}
+function publish(){
+  var log=$("#plog");log.textContent="";$("#bPub").disabled=true;
+  var upd=todayIso(),ix=JSON.parse(JSON.stringify(IDX)),files=[],names=[];
+  groupUnis().forEach(function(x){
+    var u=x[0],g=A.G[u],id=cleanTxt(g.id);
+    var rows=incRows().filter(function(r){return r.u===u}).map(function(r){
+      var o={d:r.d,c:cleanTxt(r.c),n:cleanTxt(r.n)};
+      if(cleanTxt(r.t))o.t=cleanTxt(r.t);if(cleanTxt(r.g))o.g=cleanTxt(r.g);if(cleanTxt(r.s))o.s=cleanTxt(r.s);if(cleanTxt(r.k))o.k=cleanTxt(r.k);
+      if(!o.n)delete o.n;return o});
+    rows.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+    var doc={id:id,title:cleanTxt(g.title),uni:u,source:cleanTxt(g.src),updated:upd,rows:rows};
+    if(cleanTxt(g.note))doc.note=cleanTxt(g.note);
+    var meta={id:id,title:doc.title,uni:u,updated:upd,count:rows.length},ent=ix.sets.filter(function(y){return y.id===id})[0];
+    if(ent){if(ent.hide)meta.hide=true;Object.keys(ent).forEach(function(k){delete ent[k]});Object.assign(ent,meta)}else ix.sets.push(meta);
+    files.push({path:"datesheets/"+id+".json",text:JSON.stringify(doc)});names.push(id);
+  });
+  files.push({path:"datesheets/index.json",text:JSON.stringify(ix,null,1)});
+  Promise.all([getRaw("datesheet.html").catch(function(){return null}),getRaw("sitemap.xml").catch(function(){return null})]).then(function(x){
+    if(x[0]&&x[0].indexOf("<!--ug-noindex-->")>=0){
+      files.push({path:"datesheet.html",text:x[0].replace(/<meta name="robots" content="noindex,follow"><!--ug-noindex-->\n?/,"")});
+      if(x[1]&&x[1].indexOf("/datesheet.html</loc>")<0)files.push({path:"sitemap.xml",text:x[1].replace("</urlset>",function(){return "  <url><loc>https://universitygyaan.in/datesheet.html</loc><lastmod>"+upd+"</lastmod></url>\n</urlset>"})});
+      log.textContent+="पहली datesheet है: Datesheet पेज अब Google के लिए खोला जा रहा है और sitemap में जुड़ रहा है।\n";
+    }
+    return commit(files,"Datesheet: "+names.join(", "),log);
+  }).then(function(){
+    IDX=ix;renderSets();log.textContent+="\n\n🎉 हो गया! 1-2 मिनट में live: https://universitygyaan.in/datesheet.html\n\nअब पेज खोलकर हर university के 2-3 paper खुद official PDF से मिलाइए।";
+  }).catch(function(e){log.textContent+="\n❌ गड़बड़: "+e.message+"\nकुछ भी आधा नहीं गया। दोबारा कोशिश कीजिए।";$("#bPub").disabled=false});
+}
+
+/* ---------- init ---------- */
+function connect(){
+  $("#who").textContent=CFG.token?CFG.owner+"/"+CFG.repo:"";
+  if(!CFG.token){$("#cfgMsg").textContent="Token नहीं मिला। नीचे डालिए।";$("#cfgForm").classList.remove("hidden");$("#sets").innerHTML="";return}
+  $("#cfgMsg").textContent="जाँच रहे हैं…";
+  gh(rp()).then(function(r){
+    $("#cfgMsg").textContent=r.permissions&&r.permissions.push?"✅ जुड़ गया। Publish की अनुमति है।":"⚠ लिखने की अनुमति नहीं है। Token में Contents: Read and write चाहिए।";
+    return loadIndex();
+  }).then(renderSets).catch(function(e){$("#cfgMsg").textContent="❌ "+e.message;$("#cfgForm").classList.remove("hidden");$("#sets").innerHTML=""});
+}
+$("#tokSave").onclick=function(){CFG.token=$("#tok").value.trim();var c={};try{c=JSON.parse(lsGet("ugg_cfg")||"{}")}catch(e){}c.owner=CFG.owner;c.repo=CFG.repo;c.branch=CFG.branch;c.token=CFG.token;lsSet("ugg_cfg",JSON.stringify(c));$("#tok").value="";$("#cfgForm").classList.add("hidden");connect()};
+$("#bNew").onclick=newSet;$("#bParse").onclick=doParse;$("#bFile").onclick=function(){$("#file").click()};$("#file").onchange=function(){doFile($("#file").files[0])};$("#bTpl").onclick=dlTpl;
+$("#fill").onchange=$("#tcase").onchange=function(){A.G={};refresh()};$("#defU").onchange=function(){A.G={};refresh()};
+$("#fU").onchange=$("#fBad").onchange=function(){A.pg=0;renderPrev()};
+$("#pPrev").onclick=function(){A.pg--;renderPrev()};$("#pNext").onclick=function(){A.pg++;renderPrev()};
+$("#bInc").onclick=function(){visRows().forEach(function(r){if(!r.er.length)r.inc=true});refresh(true)};
+$("#bExc").onclick=function(){visRows().forEach(function(r){r.inc=false});refresh(true)};
+$("#bPub").onclick=function(){if(confirm(groupUnis().length+" datesheet publish होंगी। ठीक है?"))publish()};
+window.addEventListener("beforeunload",function(e){if(A.rows.length&&!$("#plog").textContent.includes("हो गया")){e.preventDefault();e.returnValue=""}});
+window.UGDA={parseDate:parseDate,normSem:normSem,parseText:parseText,readXlsx:readXlsx,detectHeader:detectHeader,detectMap:detectMap,splitCourse:splitCourse,A:A};
+connect();
+})();
+</script>
+</body>
+</html>
